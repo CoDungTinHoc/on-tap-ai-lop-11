@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>Ôn tập Trí tuệ Nhân tạo Lớp 11 — Bài 1 đến Bài 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Modern bright sky-blue & crisp white */
+      --background: #e9f3fe;
+      --surface-container-low: #ffffff;
+      --surface-container: #d8e9fc;
+      --surface-container-high: #c3defb;
+
+      /* Ink: Deep ocean navy for crisp high contrast */
+      --on-surface: #0a2540;
+      --on-surface-variant: #2c4a6e;
+
+      /* Rules & borders */
+      --outline: #0a2540;
+      --outline-variant: #9ec3ea;
+
+      /* Accents: Modern Royal Blue + Bright Sunny Yellow */
+      --primary: #0d47a1;
+      --on-primary: #ffffff;
+      --primary-container: #ffd60a;
+      --on-primary-container: #0a2540;
+      --secondary: #0369a1;
+      --on-secondary: #ffffff;
+      --tertiary: #155eef;
+      --on-tertiary: #ffffff;
+
+      /* Semantic */
+      --positive: #0f766e;
+      --positive-bg: #ccfbf1;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #c81e1e;
+      --error-bg: #fee2e2;
+      --on-error: #ffffff;
+      --focus: #ffd60a;
+
+      /* Data series */
+      --data-1: #0d47a1;
+      --data-2: #ffd60a;
+      --data-3: #0369a1;
+      --data-4: #0f766e;
+      --data-context: #9ec3ea;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', 'Inter', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 0.75rem;
+
+      /* Bauhaus structural effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --offset-shadow-yellow: 5px 5px 0 var(--primary-container);
+      --rule-heavy: 5px solid var(--outline);
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--outline);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Hero Band */
+    .hero-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--border-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+    }
+    .hero-title mark {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      display: inline-block;
+      border: var(--border-medium);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .hero-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--surface-container);
+      max-width: 62ch;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* KPI Cluster inside Hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-yellow);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-yellow {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-yellow:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-blue {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-white {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-white:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-danger {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Horizontal 8-Lesson Selector Bar */
+    .lesson-nav-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+    }
+    .strand-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .strand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .strand-a { background-color: var(--surface-container); color: var(--primary); }
+    .strand-b { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .strand-c { background-color: var(--positive-bg); color: var(--positive); }
+
+    .lesson-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .lesson-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .lesson-tab-btn:hover {
+      background-color: var(--surface-container);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .lesson-tab-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+    .lesson-tab-top {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lesson-num {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .lesson-tab-btn[aria-selected="true"] .lesson-num {
+      background-color: var(--outline);
+      color: var(--primary-container);
+    }
+    .lesson-status-dot {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .lesson-status-dot.done {
+      color: var(--positive);
+    }
+    .lesson-tab-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    /* Active Lesson Workspace */
+    .lesson-stage {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      overflow: hidden;
+    }
+    .lesson-banner {
+      background-color: var(--surface-container);
+      border-bottom: var(--border-thick);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lesson-banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .lesson-banner h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .objectives-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface);
+      font-size: 0.94rem;
+    }
+    .objectives-list li + li {
+      margin-top: var(--space-xs);
+    }
+    .indicators-box {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .indicators-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .indicator-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .indicator-item + .indicator-item {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .code-badge {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 2px 6px;
+    }
+
+    /* Horizontal Mode Tabs inside each lesson: Lí thuyết vs Trò chơi ôn tập */
+    .mode-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--primary);
+      border-bottom: var(--border-thick);
+    }
+    .mode-tabs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mode-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .mode-tab-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-2px, -2px);
+    }
+    .mode-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Tab Content Area */
+    .stage-body {
+      padding: var(--space-lg);
+    }
+
+    /* Theory Components */
+    .theory-callout {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .theory-callout-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theory-callout h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+    }
+    .theory-callout p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .diagram-panel {
+      background-color: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .diagram-svg-wrap svg {
+      width: 100%;
+      max-width: 860px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    @container (max-width: 660px) {
+      .theory-grid { grid-template-columns: 1fr; }
+    }
+    .theory-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .theory-card.accent-yellow {
+      border-top-color: var(--primary-container);
+      background-color: var(--background);
+    }
+    .theory-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .theory-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .theory-card li + li {
+      margin-top: var(--space-xs);
+    }
+    .theory-card p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .theory-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .comparison-table-wrap {
+      overflow-x: auto;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background-color: var(--surface-container-low);
+    }
+    .comparison-table th {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      border-bottom: var(--border-medium);
+    }
+    .comparison-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .comparison-table tr:nth-child(even) td {
+      background-color: var(--background);
+    }
+
+    .theory-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-medium);
+    }
+
+    /* Games Arena */
+    .games-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-medium);
+    }
+    .game-select-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .game-select-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .game-arena-card {
+      background-color: var(--background);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .game-header h3 {
+      font-family: var(--font-headline);
+      font-size: 1.28rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .game-header p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .game-progress-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-container);
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Interactive Question / Item Card inside Games */
+    .prompt-card {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .prompt-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+      margin-bottom: var(--space-sm);
+    }
+    .prompt-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.5;
+    }
+    .code-snippet {
+      background-color: var(--on-surface);
+      color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-medium);
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-bottom: var(--space-md);
+      white-space: pre;
+    }
+    .code-line-highlight {
+      background-color: var(--primary);
+      color: var(--primary-container);
+      display: block;
+      padding-inline: var(--space-xs);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .option-btn.selected-correct {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 700;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .option-btn.selected-wrong {
+      background-color: var(--error-bg);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .option-btn.reveal-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.ok {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-box.bad {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+    .feedback-box p {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.93rem;
+    }
+
+    /* Sequence Game */
+    .sequence-slots {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seq-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .seq-item-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .seq-num {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+    .seq-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .icon-mini-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .icon-mini-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .icon-mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Prompt Builder (Lesson 5 Game 1) */
+    .rcco-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .rcco-field {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rcco-label {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .styled-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .simulated-output {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Inspector / Bug Hunter */
+    .segment-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .segment-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .segment-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .segment-btn.is-flagged {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Lesson Footer Nav */
+    .lesson-pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      border-top: var(--border-thick);
+    }
+
+    /* Overview Matrix (8 Lessons Lookup Table) */
+    .overview-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+      min-width: 220px;
+    }
+    .input-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-pill-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .matrix-row-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--tertiary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .matrix-row-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-container);
+      min-height: 1.4em;
+    }
+
+    .site-footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .lesson-tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-banner { grid-template-columns: 1fr; }
+      .rcco-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .hero-band { padding: var(--space-lg) var(--space-md); }
+      .lesson-tabs-grid { grid-template-columns: 1fr; }
+      .theory-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .mode-tabs-bar { padding: var(--space-md); }
+      .stage-body { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="cpu" aria-hidden="true" width="16" height="16"></i>
+          <span>CHƯƠNG TRÌNH AI LỚP 11 · KHUNG 12 TIẾT (BÀI 1 – BÀI 8)</span>
+        </div>
+        <h1 class="hero-title">Ôn tập &amp; Hệ thống hóa <mark>Trí tuệ Nhân tạo 11</mark></h1>
+        <p class="hero-lede">
+          Tổng hợp lí thuyết cốt lõi, sơ đồ trực quan và 16 trò chơi ôn tập tương tác theo từng bài học thuộc 3 mạch năng lực: Tư duy lấy con người làm trung tâm, Đạo đức AI và Kỹ thuật – Ứng dụng AI.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-yellow" onclick="jumpToActiveGames()">
+            <i data-lucide="gamepad-2" aria-hidden="true" width="18" height="18"></i>
+            <span>Vào trò chơi ôn tập ngay</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="exportStudyReport()">
+            <i data-lucide="download" aria-hidden="true" width="18" height="18"></i>
+            <span>Xuất phiếu tổng kết (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-white" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            <span>Đặt lại tiến độ</span>
+          </button>
+        </div>
+        <p class="status-msg" id="hero-status-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="kpi-grid" aria-label="Thống kê tiến độ học tập">
+        <div class="kpi-card">
+          <span class="kpi-label">LÍ THUYẾT ĐÃ ÔN</span>
+          <span class="kpi-value" id="kpi-theory">0 / 8</span>
+          <span class="kpi-sub">Bài học đã xác nhận nắm vững</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">TRÒ CHƠI HOÀN THÀNH</span>
+          <span class="kpi-value" id="kpi-games">0 / 16</span>
+          <span class="kpi-sub">2 thử thách mỗi bài học</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">TỔNG ĐIỂM TÍCH LŨY</span>
+          <span class="kpi-value" id="kpi-score">0</span>
+          <span class="kpi-sub" id="kpi-max-sub">Trên tổng điểm tối đa các bài</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">CHUỖI TRẢ LỜI ĐÚNG</span>
+          <span class="kpi-value" id="kpi-streak">0</span>
+          <span class="kpi-sub">Kỉ lục cao nhất: <strong id="kpi-best-streak">0</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- 1. Thanh chọn 8 bài học -->
+    <section aria-labelledby="nav-lessons-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="nav-lessons-heading">Chọn bài học ôn tập (Bài 1 – Bài 8)</h2>
+          <p class="section-sub">Mỗi bài học gồm hai phần tách biệt bởi tab ngang: Lí thuyết trọng tâm và Trò chơi ôn tập.</p>
+        </div>
+      </div>
+
+      <div class="lesson-nav-wrap">
+        <div class="strand-legend">
+          <strong>Phân loại theo 3 mạch năng lực:</strong>
+          <span class="strand-pill strand-a">Mạch A · Tư duy lấy con người làm trung tâm (Bài 1–3)</span>
+          <span class="strand-pill strand-b">Mạch B · Đạo đức AI (Bài 4)</span>
+          <span class="strand-pill strand-c">Mạch C · Kỹ thuật &amp; Ứng dụng AI (Bài 5–8)</span>
+        </div>
+        <div class="lesson-tabs-grid" id="lesson-tabs-grid" role="tablist" aria-label="Danh sách 8 bài học AI Lớp 11"></div>
+      </div>
+    </section>
+
+    <!-- 2. Không gian Bài học hiện tại với Tab Ngang -->
+    <section class="lesson-stage" aria-labelledby="active-lesson-title">
+      <div class="lesson-banner">
+        <div>
+          <div class="lesson-banner-meta" id="lesson-banner-meta"></div>
+          <h2 id="active-lesson-title">Đang tải bài học…</h2>
+          <ul class="objectives-list" id="lesson-objectives"></ul>
+        </div>
+        <aside class="indicators-box" aria-label="Chỉ báo năng lực AI">
+          <h3 class="indicators-title">CHỈ BÁO NĂNG LỰC AI CẦN ĐẠT</h3>
+          <div id="lesson-indicators"></div>
+        </aside>
+      </div>
+
+      <!-- Tab ngang phân chia rõ ràng Lí thuyết và Trò chơi ôn tập -->
+      <div class="mode-tabs-bar">
+        <div class="mode-tabs-group" role="tablist" aria-label="Phân chia phần học trong bài">
+          <button type="button" class="mode-tab-btn" id="tab-btn-theory" role="tab" aria-selected="true" aria-controls="panel-theory" onclick="switchModeTab('theory')">
+            <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+            <span>Lí thuyết trọng tâm</span>
+          </button>
+          <button type="button" class="mode-tab-btn" id="tab-btn-games" role="tab" aria-selected="false" aria-controls="panel-games" onclick="switchModeTab('games')">
+            <i data-lucide="gamepad-2" aria-hidden="true" width="18" height="18"></i>
+            <span>Trò chơi ôn tập (2 thử thách)</span>
+          </button>
+        </div>
+        <div class="mode-score-pill" id="lesson-score-pill">
+          <i data-lucide="trophy" aria-hidden="true" width="16" height="16"></i>
+          <span id="lesson-score-text">Điểm bài này: 0</span>
+        </div>
+      </div>
+
+      <!-- Panel 1: Lí thuyết -->
+      <div class="stage-body" id="panel-theory" role="tabpanel" aria-labelledby="tab-btn-theory"></div>
+
+      <!-- Panel 2: Trò chơi ôn tập -->
+      <div class="stage-body" id="panel-games" role="tabpanel" aria-labelledby="tab-btn-games" hidden></div>
+
+      <!-- Điều hướng Bài trước / Bài tiếp theo -->
+      <div class="lesson-pager">
+        <button type="button" class="btn btn-white" id="prev-lesson-btn" onclick="stepLesson(-1)">
+          <i data-lucide="arrow-left" aria-hidden="true" width="18" height="18"></i>
+          <span>Bài trước</span>
+        </button>
+        <span id="pager-indicator" style="font-family: var(--font-label); font-weight: 700;">Bài 1 / 8</span>
+        <button type="button" class="btn btn-blue" id="next-lesson-btn" onclick="stepLesson(1)">
+          <span>Bài tiếp theo</span>
+          <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Bảng tra cứu & hệ thống hóa nhanh cả 8 bài -->
+    <section aria-labelledby="overview-matrix-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="overview-matrix-heading">Bảng hệ thống hóa nhanh 8 bài học</h2>
+          <p class="section-sub">Lọc theo mạch năng lực hoặc tìm từ khóa (ví dụ: Hallucination, 5K, R–C–C–O, RAG, Python…) để chuyển nhanh đến bài cần ôn.</p>
+        </div>
+      </div>
+
+      <div class="overview-panel">
+        <div class="filter-toolbar">
+          <div class="input-group">
+            <label for="matrix-search-input">Tìm kiếm khái niệm hoặc mã chỉ báo AI</label>
+            <input type="text" id="matrix-search-input" class="text-input" placeholder="Nhập từ khóa cần tra cứu…" oninput="renderOverviewMatrix()">
+          </div>
+          <div class="filter-pills" role="group" aria-label="Lọc theo mạch năng lực">
+            <button type="button" class="filter-pill-btn" data-strand="all" aria-pressed="true" onclick="setStrandFilter('all')">Tất cả (8 bài)</button>
+            <button type="button" class="filter-pill-btn" data-strand="A" aria-pressed="false" onclick="setStrandFilter('A')">Mạch A (Bài 1–3)</button>
+            <button type="button" class="filter-pill-btn" data-strand="B" aria-pressed="false" onclick="setStrandFilter('B')">Mạch B (Bài 4)</button>
+            <button type="button" class="filter-pill-btn" data-strand="C" aria-pressed="false" onclick="setStrandFilter('C')">Mạch C (Bài 5–8)</button>
+          </div>
+        </div>
+
+        <div class="comparison-table-wrap" style="margin-bottom: 0;">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Bài học</th>
+                <th>Mạch năng lực</th>
+                <th>Trọng tâm cốt lõi</th>
+                <th>Chỉ báo AI</th>
+                <th>Trạng thái ôn tập</th>
+              </tr>
+            </thead>
+            <tbody id="overview-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Nguồn nội dung: Kế hoạch triển khai giáo dục Trí tuệ nhân tạo Khối 11 (Khung 12 tiết, Quyết định 2422/QĐ-BGDĐT) &amp; Tài liệu học tập AI Lớp 11.</span>
+    <span>Tiến độ học tập và điểm trò chơi được tự động lưu trong phiên làm việc.</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const LESSONS = [
+      {
+        id: 1,
+        code: `Bài 1`,
+        shortTitle: `LLM & Hạn chế`,
+        title: `§1. Mô hình ngôn ngữ lớn và hạn chế của nó`,
+        strand: `A`,
+        strandLabel: `Mạch A · Tư duy lấy con người làm trung tâm`,
+        objectives: [
+          `Phân tích các hạn chế cốt lõi của Mô hình ngôn ngữ lớn (LLM): ảo giác thông tin (Hallucination), phụ thuộc dữ liệu cũ, thiếu suy luận tự nhiên.`,
+          `Khẳng định nguyên tắc con người luôn giữ quyền kiểm soát (Human-in-the-loop).`
+        ],
+        indicators: [
+          { code: `11.A1.1a`, text: `Phân tích ví dụ về câu trả lời sai lệch do hiện tượng ảo giác của LLM.` },
+          { code: `11.A1.2a`, text: `Giải thích tầm quan trọng của việc kiểm chứng con người (Human-in-the-loop).` }
+        ],
+        callout: `LLM không "hiểu" chân lý như con người mà dự đoán từ (token) tiếp theo có xác suất cao nhất. Vì vậy câu trả lời có thể nghe rất thuyết phục nhưng lại sai sự thật — con người luôn phải là người kiểm chứng cuối cùng.`,
+        diagramTitle: `Sơ đồ cơ chế dự đoán token & cổng kiểm soát Human-in-the-loop`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ hoạt động và kiểm chứng LLM">
+            <rect x="12" y="34" width="168" height="108" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="96" y="64" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">1. NGƯỜI DÙNG</text>
+            <text x="96" y="88" text-anchor="middle" font-size="12" fill="var(--on-surface)">Đặt câu hỏi (Prompt)</text>
+            <text x="96" y="108" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Yêu cầu rõ ngữ cảnh</text>
+
+            <line x1="180" y1="88" x2="218" y2="88" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="218,82 230,88 218,94" fill="var(--outline)"/>
+
+            <rect x="232" y="20" width="214" height="136" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="339" y="46" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">2. MÔ HÌNH LLM</text>
+            <text x="339" y="68" text-anchor="middle" font-size="12" fill="var(--on-surface)">Dự đoán token theo xác suất</text>
+            <rect x="248" y="82" width="182" height="58" rx="4" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.5"/>
+            <text x="339" y="102" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--error)">3 Rủi ro tiềm ẩn:</text>
+            <text x="339" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface)">Ảo giác · Dữ liệu cũ · Sai logic</text>
+
+            <line x1="446" y1="88" x2="484" y2="88" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="484,82 496,88 484,94" fill="var(--outline)"/>
+
+            <rect x="498" y="20" width="306" height="136" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+            <text x="651" y="48" text-anchor="middle" font-weight="700" font-size="13.5" fill="var(--on-primary-container)">3. HUMAN-IN-THE-LOOP</text>
+            <text x="651" y="74" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">Đối chiếu nguồn tin cậy (Fact-check)</text>
+            <text x="651" y="96" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">Kiểm tra logic &amp; tính cập nhật</text>
+            <text x="651" y="122" text-anchor="middle" font-weight="700" font-size="12" fill="var(--primary)">→ Con người quyết định &amp; chịu trách nhiệm</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `3 Hạn chế cốt lõi của LLM`,
+            accent: false,
+            items: [
+              `<strong>Ảo giác thông tin (Hallucination):</strong> AI tự tin tạo ra số liệu, tên sách, điều luật hoặc đường dẫn không hề tồn tại vì mô hình ưu tiên câu văn trôi chảy hơn sự thật.`,
+              `<strong>Phụ thuộc dữ liệu cũ (Knowledge Cutoff):</strong> Kiến thức bị giới hạn tại thời điểm huấn luyện; nếu không kết nối công cụ tìm kiếm hoặc RAG, LLM không biết sự kiện mới.`,
+              `<strong>Thiếu suy luận tự nhiên &amp; trải nghiệm sống:</strong> Dễ mắc lỗi ở bài toán suy luận nhiều bước, ngữ cảnh địa phương đặc thù hoặc sắc thái cảm xúc tinh tế.`
+            ]
+          },
+          {
+            title: `Nguyên tắc Human-in-the-loop`,
+            accent: true,
+            items: [
+              `<strong>Con người trong vòng lặp:</strong> AI chỉ đóng vai trò trợ lí gợi ý; con người trực tiếp rà soát, chỉnh sửa và phê duyệt kết quả cuối.`,
+              `<strong>Quy trình kiểm chứng 3 bước:</strong> (1) Nghi ngờ thông số, trích dẫn cụ thể; (2) Đối chiếu tối thiểu 2 nguồn uy tín (SGK, văn bản pháp luật, báo chính thống); (3) Chịu trách nhiệm trước nội dung công bố.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Loại lỗi của LLM`, `Biểu hiện thường gặp`, `Cách phát hiện &amp; xử lí`],
+          rows: [
+            [`Ảo giác (Hallucination)`, `Bịa tên tác giả, số trang, ngày ban hành văn bản rất tự tin`, `Tra cứu trực tiếp văn bản gốc; yêu cầu AI trích nguồn có thể kiểm chứng`],
+            [`Dữ liệu lỗi thời`, `Trả lời sai số liệu năm 2026–2027 hoặc luật vừa sửa đổi`, `Kiểm tra mốc thời gian huấn luyện; dùng tìm kiếm thực tế hoặc công cụ RAG`],
+            [`Thiếu suy luận tự nhiên`, `Nhầm lẫn phép tính phức tạp hoặc hiểu sai ngữ cảnh ẩn dụ`, `Tự tính kiểm chứng lại; chia nhỏ bài toán thành từng bước logic`]
+          ]
+        },
+        games: [
+          {
+            id: `l1_g1`,
+            type: `classifier`,
+            title: `Trò chơi 1: Thám tử bắt lỗi Ảo giác (Hallucination Hunter)`,
+            desc: `Đọc 5 phản hồi dưới đây từ một LLM và phân loại đúng tình trạng: Chính xác, Ảo giác (Bịa đặt) hay Phụ thuộc dữ liệu cũ.`,
+            categories: [
+              { id: `true`, label: `Thông tin xác thực` },
+              { id: `hallucination`, label: `Ảo giác (Hallucination)` },
+              { id: `outdated`, label: `Lỗi dữ liệu cũ` }
+            ],
+            items: [
+              {
+                prompt: `LLM trả lời: "Quyết định 2422/QĐ-BGDĐT ngày 18/8/2026 ban hành Khung nội dung giáo dục AI cho học sinh phổ thông quy định thời lượng cốt lõi là 12 tiết/lớp/năm học."`,
+                answer: `true`,
+                explain: `Chính xác theo kế hoạch giáo dục AI năm học 2026–2027 (Quyết định 2422/QĐ-BGDĐT, 12 tiết cốt lõi/lớp/năm học).`
+              },
+              {
+                prompt: `Khi được hỏi tài liệu tham khảo, LLM viết: "Theo giáo trình 'Trí tuệ nhân tạo lượng tử nâng cao cho THPT' của tác giả Nguyễn Văn Z (NXB Sao Hỏa, 2024), trang 412…"`,
+                answer: `hallucination`,
+                explain: `Đây là ảo giác kinh điển: LLM tự ghép tên tác giả, tên sách và số trang không có thật để câu trả lời trông chuyên nghiệp.`
+              },
+              {
+                prompt: `LLM trả lời vào tháng 12/2026: "Dữ liệu của tôi chỉ cập nhật tới tháng 10/2023 nên không có thông tin về kế hoạch triển khai AI năm học 2026–2027."`,
+                answer: `outdated`,
+                explain: `Phản hồi cho thấy hạn chế phụ thuộc dữ liệu cũ (Knowledge Cutoff) khi mô hình chưa được nối mạng hoặc cấp tài liệu mới.`
+              },
+              {
+                prompt: `LLM viết: "Hàm print() trong Python dùng để xuất giá trị ra màn hình chuẩn, còn vòng lặp for dùng để duyệt qua dãy phần tử."`,
+                answer: `true`,
+                explain: `Kiến thức lập trình Python cơ bản hoàn toàn chính xác và ổn định.`
+              },
+              {
+                prompt: `LLM khẳng định: "Theo Điều 99 của Luật Bảo vệ dữ liệu cá nhân, học sinh cấp THPT bắt buộc phải nộp mật khẩu email cá nhân cho chatbot để điểm danh."`,
+                answer: `hallucination`,
+                explain: `Ảo giác sai nghiêm trọng cả về nội dung luật lẫn nguyên tắc an toàn dữ liệu cá nhân.`
+              }
+            ]
+          },
+          {
+            id: `l1_g2`,
+            type: `quiz`,
+            title: `Trò chơi 2: Thử thách Human-in-the-loop`,
+            desc: `Chọn phương án đúng nhất để xử lí các tình huống kiểm chứng thông tin do AI tạo ra (Chỉ báo 11.A1.1a & 11.A1.2a).`,
+            questions: [
+              {
+                q: `Vì sao mô hình ngôn ngữ lớn (LLM) vẫn có thể viết ra thông tin sai sự thật bằng giọng văn cực kì tự tin?`,
+                options: [
+                  `Vì LLM cố tình lừa dối người dùng để tiết kiệm bộ nhớ.`,
+                  `Vì LLM hoạt động dựa trên xác suất dự đoán token tiếp theo hợp ngữ cảnh, không có cơ chế tự kiểm chứng chân lý thực tế.`,
+                  `Vì máy tính luôn bị lỗi phần cứng khi xử lí tiếng Việt.`,
+                  `Vì người dùng không trả phí bản quyền.`
+                ],
+                correct: 1,
+                explain: `LLM dự đoán chuỗi từ có xác suất cao nhất từ dữ liệu huấn luyện chứ không "biết" đúng sai như con người.`
+              },
+              {
+                q: `Trong nguyên tắc "Human-in-the-loop" (Con người trong vòng lặp kiểm soát), vai trò nào KHÔNG thuộc về con người?`,
+                options: [
+                  `Xác định mục tiêu và ngữ cảnh câu hỏi đầu vào.`,
+                  `Đối chiếu số liệu, trích dẫn AI đưa ra với nguồn tin cậy.`,
+                  `Chịu trách nhiệm cuối cùng về nội dung công bố.`,
+                  `Phó mặc hoàn toàn và nộp bài ngay mà không cần đọc lại.`
+                ],
+                correct: 3,
+                explain: `Phó mặc không đọc lại là vi phạm hoàn toàn nguyên tắc Human-in-the-loop.`
+              },
+              {
+                q: `Khi dùng LLM tra cứu một mốc lịch sử hoặc điều luật để đưa vào bài thuyết trình trước lớp, hành động nào chuẩn xác nhất?`,
+                options: [
+                  `Tin tưởng tuyệt đối nếu câu trả lời dài và chi tiết.`,
+                  `Hỏi lại AI xem "bạn có chắc không?" rồi giữ nguyên đáp án.`,
+                  `Kiểm chứng lại qua sách giáo khoa hoặc cổng thông tin chính thống trước khi sử dụng.`,
+                  `Xóa hết phần chữ chỉ giữ lại số liệu AI cung cấp.`
+                ],
+                correct: 2,
+                explain: `Hỏi lại AI không giúp triệt tiêu ảo giác; chỉ đối chiếu với nguồn tin cậy mới bảo đảm độ chính xác.`
+              },
+              {
+                q: `Hạn chế "thiếu suy luận tự nhiên" của LLM thể hiện rõ nhất ở tình huống nào?`,
+                options: [
+                  `Dịch một đoạn văn tiếng Anh thông dụng sang tiếng Việt.`,
+                  `Giải bài toán đố mẹo thực tế nhiều tầng hoặc hiểu ẩn ý văn hóa địa phương chưa từng xuất hiện trong dữ liệu mẫu.`,
+                  `Gợi ý danh sách từ đồng nghĩa tiếng Việt.`,
+                  `Sửa lỗi chính tả thông thường.`
+                ],
+                correct: 1,
+                explain: `Với các bài toán suy luận logic mới lạ hoặc ngữ cảnh đời sống đặc thù, LLM dễ suy luận sai.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: `Bài 2`,
+        shortTitle: `Giá trị Con người`,
+        title: `§2. Giá trị con người trong kỷ nguyên AI`,
+        strand: `A`,
+        strandLabel: `Mạch A · Tư duy lấy con người làm trung tâm`,
+        objectives: [
+          `Khẳng định các giá trị độc bản của tư duy con người (sáng tạo, cảm xúc, tri thức đạo đức).`,
+          `Phân tích sự chuyển dịch thị trường lao động thời tự động hóa và lập kế hoạch thích ứng cá nhân.`
+        ],
+        indicators: [
+          { code: `11.A2.1a`, text: `Phân tích các năng lực độc bản của con người mà AI không thể thay thế.` },
+          { code: `11.A2.2a`, text: `Nhận biết ngành nghề mới thời AI và đề ra lộ trình thích ứng.` }
+        ],
+        callout: `AI vượt trội về tốc độ xử lí dữ liệu và tự động hóa tác vụ lặp lại, nhưng Con người nắm giữ giá trị độc bản: sáng tạo có ý thức, sự thấu cảm, phán đoán đạo đức và trách nhiệm pháp lý.`,
+        diagramTitle: `Bản đồ đối sánh: Thế mạnh AI vs Giá trị độc bản Con người`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đối sánh giá trị con người và AI">
+            <rect x="16" y="20" width="245" height="145" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="138" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">THẾ MẠNH CỦA AI</text>
+            <text x="138" y="76" text-anchor="middle" font-size="12" fill="var(--on-surface)">• Tốc độ tính toán cực nhanh</text>
+            <text x="138" y="98" text-anchor="middle" font-size="12" fill="var(--on-surface)">• Tự động hóa tác vụ lặp lại</text>
+            <text x="138" y="120" text-anchor="middle" font-size="12" fill="var(--on-surface)">• Tổng hợp kho dữ liệu lớn</text>
+            <text x="138" y="142" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">(Không có ý thức &amp; cảm xúc thật)</text>
+
+            <rect x="285" y="55" width="76" height="76" rx="38" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+            <text x="323" y="98" text-anchor="middle" font-weight="700" font-size="15" fill="var(--on-primary-container)">CỘNG</text>
+
+            <rect x="385" y="20" width="250" height="145" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="510" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-primary-container)">GIÁ TRỊ ĐỘC BẢN CON NGƯỜI</text>
+            <text x="510" y="76" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">• Sáng tạo nguyên bản &amp; đặt câu hỏi</text>
+            <text x="510" y="98" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">• Đồng cảm, giao tiếp nhân văn</text>
+            <text x="510" y="120" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">• Phán đoán đạo đức &amp; chịu trách nhiệm</text>
+            <text x="510" y="142" text-anchor="middle" font-weight="700" font-size="11" fill="var(--primary)">(Làm chủ định hướng &amp; giá trị)</text>
+
+            <line x1="635" y1="92" x2="665" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="665,86 677,92 665,98" fill="var(--outline)"/>
+
+            <rect x="679" y="34" width="128" height="116" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="743" y="68" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary-container)">NHÂN LỰC</text>
+            <text x="743" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary-container)">THỜI ĐẠI AI</text>
+            <text x="743" y="114" text-anchor="middle" font-size="11" fill="var(--on-primary)">Chuyên môn +</text>
+            <text x="743" y="130" text-anchor="middle" font-size="11" fill="var(--on-primary)">Năng lực số</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `3 Giá trị độc bản AI không thể thay thế`,
+            accent: false,
+            items: [
+              `<strong>Tư duy sáng tạo nguyên bản:</strong> Khởi phát ý tưởng đột phá từ trải nghiệm sống, biết đặt câu hỏi đúng cho những vấn đề chưa từng có tiền lệ.`,
+              `<strong>Cảm xúc, sự thấu cảm &amp; gắn kết xã hội:</strong> Hiểu nỗi đau, niềm vui và sự sẻ chia chân thành giữa con người với con người (trong y tế, giáo dục, tư vấn, nghệ thuật).`,
+              `<strong>Tri thức đạo đức &amp; trách nhiệm:</strong> Đưa ra lựa chọn nhân văn trước tình huống xung đột lợi ích và chịu trách nhiệm đạo đức, pháp lý.`
+            ]
+          },
+          {
+            title: `Chuyển dịch nghề nghiệp &amp; Lộ trình thích ứng`,
+            accent: true,
+            items: [
+              `<strong>Công việc suy giảm:</strong> Nhập liệu đơn thuần, dịch thuật cơ bản, tổng hợp văn bản mẫu lặp đi lặp lại.`,
+              `<strong>Vai trò &amp; nghề mới:</strong> Kỹ sư thiết kế Prompt, Chuyên viên kiểm định &amp; làm sạch dữ liệu AI, Quản trị đạo đức &amp; an toàn AI, Bác sĩ/Giáo viên/Kỹ sư làm chủ công cụ AI.`,
+              `<strong>Công thức thích ứng cho học sinh lớp 11:</strong> Rèn luyện tư duy phản biện + thành thạo kỹ năng số/AI + nuôi dưỡng tinh thần tự học suốt đời.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Lĩnh vực nghề nghiệp`, `Phần việc AI hỗ trợ mạnh`, `Vai trò cốt lõi của Con người`],
+          rows: [
+            [`Giáo dục &amp; Đào tạo`, `Gợi ý bài tập, chấm trắc nghiệm, cá nhân hóa tài liệu`, `Truyền cảm hứng, thấu hiểu tâm lí học sinh, giáo dục nhân cách`],
+            [`Y tế &amp; Chăm sóc sức khỏe`, `Phân tích ảnh X-quang, tra cứu hồ sơ bệnh án nhanh`, `Chẩn đoán tổng thể, an ủi bệnh nhân, chịu trách nhiệm phác đồ`],
+            [`Công nghệ &amp; Truyền thông`, `Sinh mã mẫu, tạo bản nháp đồ họa/văn bản`, `Kiến trúc hệ thống, định hướng thẩm mĩ, kiểm duyệt đạo đức &amp; bản quyền`]
+          ]
+        },
+        games: [
+          {
+            id: `l2_g1`,
+            type: `classifier`,
+            title: `Trò chơi 1: Ai làm chủ? (Con người vs AI)`,
+            desc: `Phân loại 6 năng lực/nhiệm vụ sau đây xem đâu là Thế mạnh tự động hóa của AI và đâu là Giá trị độc bản của Con người.`,
+            categories: [
+              { id: `human`, label: `Giá trị độc bản Con người` },
+              { id: `ai`, label: `Thế mạnh tự động hóa AI` }
+            ],
+            items: [
+              {
+                prompt: `Thấu hiểu hoàn cảnh gia đình để động viên một bạn học sinh vượt qua khủng hoảng tâm lí.`,
+                answer: `human`,
+                explain: `Sự đồng cảm chân thành và kết nối cảm xúc thật là giá trị độc bản của con người.`
+              },
+              {
+                prompt: `Quét và tóm tắt 500 trang báo cáo tài chính thành bảng số liệu trong 10 giây.`,
+                answer: `ai`,
+                explain: `Tốc độ tổng hợp văn bản và dữ liệu khối lượng lớn là thế mạnh vượt trội của AI.`
+              },
+              {
+                prompt: `Quyết định phác đồ điều trị cuối cùng và chịu trách nhiệm pháp lý trước bệnh nhân.`,
+                answer: `human`,
+                explain: `AI chỉ gợi ý tham khảo; con người giữ quyền quyết định đạo đức và trách nhiệm pháp lý.`
+              },
+              {
+                prompt: `Phân loại tự động 10.000 email phản hồi khách hàng theo từ khóa tiêu cực/tích cực.`,
+                answer: `ai`,
+                explain: `Tác vụ lặp đi lặp lại với dữ liệu lớn rất phù hợp để AI tự động hóa.`
+              },
+              {
+                prompt: `Sáng tác tác phẩm nghệ thuật xuất phát từ kí ức tuổi thơ và trải nghiệm mất mát thật của tác giả.`,
+                answer: `human`,
+                explain: `Trải nghiệm sống và chiều sâu cảm xúc cá nhân tạo nên tính nguyên bản mà AI không có.`
+              },
+              {
+                prompt: `Dịch thô nhanh một tài liệu hướng dẫn sử dụng sang 15 thứ tiếng khác nhau.`,
+                answer: `ai`,
+                explain: `Dịch thuật mẫu cơ bản là tác vụ ngôn ngữ AI xử lí rất nhanh, sau đó con người hiệu đính.`
+              }
+            ]
+          },
+          {
+            id: `l2_g2`,
+            type: `quiz`,
+            title: `Trò chơi 2: Định hướng Nghề nghiệp Thời AI`,
+            desc: `Giải quyết 4 câu hỏi tình huống về chuyển dịch việc làm và lộ trình thích ứng cá nhân (11.A2.1a & 11.A2.2a).`,
+            questions: [
+              {
+                q: `Trong kỉ nguyên tự động hóa, câu nói nào phản ánh đúng nhất mối quan hệ giữa AI và người lao động?`,
+                options: [
+                  `AI sẽ thay thế 100% mọi ngành nghề, con người không cần học nữa.`,
+                  `AI không hoàn toàn thay thế con người, nhưng người biết làm chủ AI sẽ thay thế người không biết ứng dụng AI.`,
+                  `Chỉ những người học lập trình mới sống sót, các ngành khác đều biến mất.`,
+                  `Chỉ cần học thuộc lòng kiến thức cũ là đủ ổn định suốt đời.`
+                ],
+                correct: 1,
+                explain: `Kết hợp chuyên môn vững + làm chủ AI là lợi thế cạnh tranh lớn nhất trong thị trường lao động mới.`
+              },
+              {
+                q: `Nhóm công việc nào có nguy cơ bị tự động hóa thay thế CAO nhất?`,
+                options: [
+                  `Các công việc lặp đi lặp lại theo quy trình cứng nhắc, ít đòi hỏi sáng tạo và giao tiếp cảm xúc.`,
+                  `Các công việc chăm sóc tâm lí, giảng dạy truyền cảm hứng và lãnh đạo đội nhóm.`,
+                  `Nghiên cứu khoa học đột phá và thiết kế giải pháp liên ngành.`,
+                  `Kiểm định đạo đức và an toàn hệ thống AI.`
+                ],
+                correct: 0,
+                explain: `Công việc đơn điệu, quy tắc cố định dễ bị phần mềm và AI tự động hóa nhất.`
+              },
+              {
+                q: `Học sinh lớp 11 muốn thích ứng tốt với nghề nghiệp tương lai nên xây dựng lộ trình nào?`,
+                options: [
+                  `Tránh xa hoàn toàn các công cụ AI để giữ phương pháp truyền thống.`,
+                  `Giao hết bài tập cho AI làm để có nhiều thời gian giải trí.`,
+                  `Phát triển đồng thời năng lực chuyên môn, tư duy phản biện, năng lực số và thói quen học tập suốt đời.`,
+                  `Chỉ tập trung học một công cụ AI duy nhất mà bỏ qua kiến thức nền tảng.`
+                ],
+                correct: 2,
+                explain: `Kiến thức nền tảng + tư duy phản biện + kỹ năng số giúp bạn thích nghi dù công nghệ thay đổi nhanh.`
+              },
+              {
+                q: `Nghề "Kiểm định dữ liệu và đạo đức AI" xuất hiện nhằm giải quyết nhu cầu gì?`,
+                options: [
+                  `Lắp ráp linh kiện máy tính cá nhân.`,
+                  `Đảm bảo dữ liệu huấn luyện sạch, giảm thiên vị, an toàn và tuân thủ pháp luật cho hệ thống AI.`,
+                  `Sửa chữa đường dây cáp quang biển.`,
+                  `Thay thế toàn bộ giáo viên phổ thông.`
+                ],
+                correct: 1,
+                explain: `Các hệ thống AI càng phổ biến càng cần con người kiểm định chất lượng dữ liệu, đạo đức và tính công bằng.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: `Bài 3`,
+        shortTitle: `LLM Hỗ trợ Học tập`,
+        title: `§3. Mô hình ngôn ngữ lớn hỗ trợ học tập`,
+        strand: `A`,
+        strandLabel: `Mạch A · Tư duy lấy con người làm trung tâm`,
+        objectives: [
+          `Nắm vững quy trình khai thác LLM hỗ trợ học tập an toàn: dùng AI làm "người trợ giảng gợi mở" (Socratic Tutor).`,
+          `Thực hiện quy tắc bảo vệ dữ liệu cá nhân, quản lý quyền riêng tư khi sử dụng ứng dụng AI đám mây.`
+        ],
+        indicators: [
+          { code: `11.A3.1a`, text: `Thiết lập quyền riêng tư dữ liệu tài khoản khi dùng dịch vụ AI đám mây.` },
+          { code: `11.A3.1b`, text: `Sử dụng LLM đặt câu hỏi gợi mở giải thích khái niệm khó mà không chép đè đáp án.` }
+        ],
+        callout: `Đừng biến AI thành "máy làm bài hộ" khiến não bộ lười tư duy. Hãy biến LLM thành "Trợ giảng gợi mở (Socratic Tutor)" và luôn khóa chặt quyền riêng tư dữ liệu trên đám mây.`,
+        diagramTitle: `Quy trình học tập Socratic Tutor & Lá chắn Quyền riêng tư Đám mây`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình học tập Socratic Tutor và an toàn dữ liệu">
+            <rect x="14" y="22" width="380" height="142" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="204" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">PHƯƠNG PHÁP SOCRATIC TUTOR (11.A3.1b)</text>
+            <rect x="30" y="64" width="106" height="82" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="83" y="88" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--on-surface)">1. Nêu vấn đề</text>
+            <text x="83" y="108" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">Trình bày hướng</text>
+            <text x="83" y="124" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">bạn đang nghĩ</text>
+
+            <line x1="136" y1="105" x2="152" y2="105" stroke="var(--outline)" stroke-width="2"/>
+
+            <rect x="152" y="64" width="106" height="82" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="205" y="88" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--on-primary-container)">2. AI gợi mở</text>
+            <text x="205" y="108" text-anchor="middle" font-size="10.5" fill="var(--on-primary-container)">Đặt câu hỏi dẫn</text>
+            <text x="205" y="124" text-anchor="middle" font-size="10.5" fill="var(--on-primary-container)">dắt từng bước</text>
+
+            <line x1="258" y1="105" x2="274" y2="105" stroke="var(--outline)" stroke-width="2"/>
+
+            <rect x="274" y="64" width="106" height="82" rx="4" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+            <text x="327" y="88" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--positive)">3. Tự giải &amp; hiểu</text>
+            <text x="327" y="108" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">Tự diễn đạt lại</text>
+            <text x="327" y="124" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">bằng lời của mình</text>
+
+            <rect x="416" y="22" width="390" height="142" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="611" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary-container)">LÁ CHẮN DỮ LIỆU ĐÁM MÂY (11.A3.1a)</text>
+            <text x="436" y="78" font-size="12" fill="var(--on-primary)">✓ Tắt "Improve the model for everyone" / lưu lịch sử huấn luyện</text>
+            <text x="436" y="102" font-size="12" fill="var(--on-primary)">✓ Dùng chế độ Chat tạm thời (Temporary Chat) khi cần</text>
+            <text x="436" y="126" font-size="12" fill="var(--on-primary)">✗ Tuyệt đối KHÔNG dán CCCD, SĐT, mật khẩu, ảnh riêng tư</text>
+            <text x="436" y="148" font-size="11" fill="var(--primary-container)">→ Ẩn danh dữ liệu bài tập trước khi tải lên hệ thống</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `AI làm "Người trợ giảng gợi mở" (Socratic Tutor)`,
+            accent: false,
+            items: [
+              `<strong>Cách dùng sai (Chép đè):</strong> "Giải hoàn chỉnh bài tập văn/toán này để tôi nộp ngay" → Học sinh không hiểu bản chất, mất khả năng tự giải quyết khi thi.`,
+              `<strong>Cách dùng đúng (Gợi mở):</strong> "Tôi đang học lớp 11, hãy đóng vai gia sư: giải thích khái niệm X bằng ví dụ gần gũi, sau đó đặt 2 câu hỏi gợi ý để tôi tự giải bài tập này."`,
+              `<strong>Diễn đạt lại:</strong> Sau khi hiểu, đóng cửa sổ AI và tự viết lại bằng tư duy, ngôn ngữ của chính mình.`
+            ]
+          },
+          {
+            title: `Bảo vệ Dữ liệu cá nhân &amp; Quyền riêng tư Đám mây`,
+            accent: true,
+            items: [
+              `<strong>Dữ liệu gửi lên đám mây có thể bị lưu lại:</strong> Mặc định nhiều nền tảng dùng hội thoại người dùng để huấn luyện phiên bản sau.`,
+              `<strong>Thiết lập quyền riêng tư tài khoản:</strong> Vào phần <em>Settings → Data Controls</em> tắt tùy chọn chia sẻ dữ liệu huấn luyện mô hình; dùng <em>Temporary Chat</em>.`,
+              `<strong>Nguyên tắc ẩn danh:</strong> Xóa tên thật, trường lớp, số điện thoại, mã học sinh ra khỏi tài liệu trước khi tải lên AI.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Tiêu chí`, `Phụ thuộc AI (Chép đè)`, `Học tập cùng Socratic Tutor`],
+          rows: [
+            [`Cách đặt lệnh`, `"Cho đáp án nhanh để tôi chép"`, `"Hãy chỉ ra lỗi sai trong bước giải của tôi và gợi ý hướng đi"`],
+            [`Kết quả học tập`, `Xong bài nhanh nhưng rỗng kiến thức khi làm bài kiểm tra`, `Hiểu sâu bản chất, ghi nhớ lâu, phát triển tư duy phản biện`],
+            [`An toàn dữ liệu`, `Dán cả thông tin cá nhân, bảng điểm thật lên mạng`, `Ẩn danh thông tin và bật bảo vệ quyền riêng tư tài khoản`]
+          ]
+        },
+        games: [
+          {
+            id: `l3_g1`,
+            type: `quiz`,
+            title: `Trò chơi 1: Chọn Prompt Socratic Tutor chuẩn`,
+            desc: `Phân biệt cách khai thác AI thông minh làm trợ giảng gợi mở với cách dùng phụ thuộc (Chỉ báo 11.A3.1b).`,
+            questions: [
+              {
+                q: `Bạn gặp một bài lập trình Python khó về đệ quy. Prompt nào thể hiện đúng tinh thần "Socratic Tutor"?`,
+                options: [
+                  `"Viết ngay code hoàn chỉnh bài này không cần giải thích."`,
+                  `"Đây là đoạn code tôi tự thử viết nhưng bị sai. Đừng đưa đáp án ngay, hãy đặt câu hỏi gợi ý để tôi tự tìm ra lỗi."`,
+                  `"Làm bài hộ tôi giống phong cách học sinh để thầy cô không biết."`,
+                  `"Tìm đáp án có sẵn trên mạng rồi dán vào đây."`
+                ],
+                correct: 1,
+                explain: `Yêu cầu AI gợi ý từng bước dựa trên nỗ lực của bản thân giúp bạn thật sự hiểu thuật toán.`
+              },
+              {
+                q: `Khi AI giải thích một khái niệm Vật lí quá dài và khó hiểu, học sinh nên làm gì tiếp theo?`,
+                options: [
+                  `Copy nguyên văn đoạn giải thích khó hiểu đó vào vở.`,
+                  `Yêu cầu AI giải thích lại bằng một ví dụ đời sống quen thuộc và kiểm chứng lại với SGK.`,
+                  `Bỏ qua không học khái niệm đó nữa.`,
+                  `Chụp ảnh thẻ học sinh gửi lên để AI biết mình học lớp 11.`
+                ],
+                correct: 1,
+                explain: `Yêu cầu ví dụ trực quan kết hợp đối chiếu SGK là cách học chủ động và an toàn.`
+              },
+              {
+                q: `Bước cuối cùng quan trọng nhất sau khi được LLM gợi ý ý tưởng cho bài luận là gì?`,
+                options: [
+                  `Tắt AI, tự hệ thống hóa và viết lại bài bằng ngôn từ, góc nhìn của riêng mình.`,
+                  `Xuất thẳng file Word từ AI rồi nộp.`,
+                  `Xóa hết tên tác giả nguồn tham khảo.`,
+                  `Thay đổi phông chữ cho khác AI.`
+                ],
+                correct: 0,
+                explain: `Tự diễn đạt lại giúp biến tri thức gợi ý thành năng lực thực sự của bản thân.`
+              },
+              {
+                q: `Nếu chưa có thiết bị hoặc tài khoản cá nhân để dùng AI đám mây, giải pháp nào bảo đảm tính công bằng trong học tập?`,
+                options: [
+                  `Mượn mật khẩu tài khoản của bạn bè để dùng chung.`,
+                  `Sử dụng phiếu học tập, học liệu ngoại tuyến/in ấn hoặc thực hành theo nhóm tại phòng máy nhà trường.`,
+                  `Bắt buộc phải mua gói trả phí bằng thẻ ngân hàng.`,
+                  `Nghỉ tiết học đó.`
+                ],
+                correct: 1,
+                explain: `Theo nguyên tắc bình đẳng, học sinh có thể học qua học liệu in ấn, ngoại tuyến hoặc làm việc nhóm không cần tài khoản cá nhân trả phí.`
+              }
+            ]
+          },
+          {
+            id: `l3_g2`,
+            type: `classifier`,
+            title: `Trò chơi 2: Lá chắn Quyền riêng tư AI Đám mây (11.A3.1a)`,
+            desc: `Đánh giá 6 hành động sau khi dùng ứng dụng AI đám mây: hành động nào An toàn và hành động nào gây Rủi ro lộ dữ liệu?`,
+            categories: [
+              { id: `safe`, label: `An toàn (Nên làm)` },
+              { id: `risky`, label: `Rủi ro lộ dữ liệu (Tránh)` }
+            ],
+            items: [
+              {
+                prompt: `Vào mục Cài đặt (Data Controls) của ứng dụng AI để tắt tùy chọn "Sử dụng lịch sử trò chuyện để huấn luyện mô hình".`,
+                answer: `safe`,
+                explain: `Tắt chia sẻ dữ liệu huấn luyện giúp hạn chế nội dung của bạn bị lưu vào kho dữ liệu chung.`
+              },
+              {
+                prompt: `Dán toàn bộ danh sách lớp gồm Họ tên, Số điện thoại phụ huynh và Số CCCD vào AI để nhờ sắp xếp theo vần A–Z.`,
+                answer: `risky`,
+                explain: `Rất nguy hiểm! Dữ liệu định danh cá nhân (CCCD, SĐT) tuyệt đối không được tải lên dịch vụ AI đám mây công cộng.`
+              },
+              {
+                prompt: `Xóa tên thật, địa chỉ và thay bằng mã giả (VD: Học sinh A, B) trước khi nhờ AI góp ý mẫu nhận xét.`,
+                answer: `safe`,
+                explain: `Ẩn danh hóa dữ liệu đầu vào là thói quen bảo vệ quyền riêng tư chuẩn mực.`
+              },
+              {
+                prompt: `Gửi ảnh chụp mật khẩu Wi-Fi và tài khoản ngân hàng gia đình nhờ AI đọc giúp ký tự bị mờ.`,
+                answer: `risky`,
+                explain: `Thông tin xác thực và tài chính tuyệt đối không đưa qua công cụ AI trực tuyến.`
+              },
+              {
+                prompt: `Sử dụng chế độ Trò chuyện tạm thời (Temporary Chat) khi hỏi các vấn đề nhạy cảm hoặc nháp ý tưởng riêng.`,
+                answer: `safe`,
+                explain: `Chế độ chat tạm thời không lưu vào lịch sử tài khoản và không dùng để huấn luyện.`
+              },
+              {
+                prompt: `Đăng nhập tài khoản AI miễn phí từ một trang web lạ yêu cầu cấp quyền đọc toàn bộ Google Drive cá nhân.`,
+                answer: `risky`,
+                explain: `Cấp quyền quá mức cho công cụ chưa được kiểm chứng có thể làm rò rỉ toàn bộ tài liệu cá nhân.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: `Bài 4`,
+        shortTitle: `Đạo đức & Luật 5K`,
+        title: `§4. Đạo đức, pháp luật và văn hoá trong sử dụng LLM`,
+        strand: `B`,
+        strandLabel: `Mạch B · Đạo đức AI`,
+        objectives: [
+          `Nhận biết, phân loại và phòng tránh các rủi ro vi phạm pháp luật (Luật An ninh mạng, Sở hữu trí tuệ, Bảo vệ dữ liệu cá nhân).`,
+          `Thực hiện liêm chính học thuật; tuân thủ Bộ Quy tắc 5K An toàn AI.`,
+          `Giải thích được vấn đề đạo đức và bản quyền khi dùng AI tạo ảnh, video.`
+        ],
+        indicators: [
+          { code: `11.B2.1a`, text: `Phân loại các hành vi vi phạm pháp luật số (gian lận, xâm phạm bản quyền, Deepfake).` },
+          { code: `11.B3.MR1a`, text: `Trích dẫn nguồn, đính kèm biên bản khai báo minh bạch AI và tuân thủ Quy tắc 5K.` }
+        ],
+        callout: `Sử dụng AI có văn hóa nghĩa là: Thượng tôn pháp luật số (An ninh mạng – Sở hữu trí tuệ – Bảo vệ dữ liệu cá nhân), giữ Liêm chính học thuật và luôn đính kèm Khai báo minh bạch AI.`,
+        diagramTitle: `3 Trụ cột Pháp luật Số & Bộ Quy tắc 5K An toàn AI`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pháp luật số và Bộ quy tắc 5K an toàn AI">
+            <rect x="14" y="18" width="248" height="154" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="138" y="44" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">3 TRỤ CỘT PHÁP LUẬT</text>
+            <text x="30" y="72" font-weight="700" font-size="12" fill="var(--on-surface)">1. Luật An ninh mạng</text>
+            <text x="30" y="90" font-size="11" fill="var(--on-surface-variant)">Cấm tin giả, Deepfake bôi nhọ, lừa đảo</text>
+            <text x="30" y="114" font-weight="700" font-size="12" fill="var(--on-surface)">2. Luật Sở hữu trí tuệ</text>
+            <text x="30" y="132" font-size="11" fill="var(--on-surface-variant)">Tôn trọng bản quyền tác giả, tác phẩm</text>
+            <text x="30" y="156" font-weight="700" font-size="12" fill="var(--on-surface)">3. Bảo vệ dữ liệu cá nhân</text>
+
+            <rect x="282" y="18" width="320" height="154" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="442" y="44" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-primary-container)">BỘ QUY TẮC 5K AN TOÀN AI</text>
+            <text x="298" y="70" font-size="11.5" fill="var(--on-primary-container)">• Không lộ dữ liệu nhạy cảm cá nhân</text>
+            <text x="298" y="91" font-size="11.5" fill="var(--on-primary-container)">• Không tin tuyệt đối (Luôn kiểm chứng)</text>
+            <text x="298" y="112" font-size="11.5" fill="var(--on-primary-container)">• Không đạo văn (Khai báo minh bạch)</text>
+            <text x="298" y="133" font-size="11.5" fill="var(--on-primary-container)">• Không tạo tin giả, Deepfake độc hại</text>
+            <text x="298" y="154" font-size="11.5" fill="var(--on-primary-container)">• Không phụ thuộc làm mất tư duy tự học</text>
+
+            <rect x="622" y="18" width="184" height="154" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="714" y="48" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary-container)">MINH BẠCH AI</text>
+            <text x="714" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">1. Tên công cụ AI</text>
+            <text x="714" y="98" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">2. Mục đích sử dụng</text>
+            <text x="714" y="120" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">3. Phần tự chỉnh sửa</text>
+            <text x="714" y="144" text-anchor="middle" font-weight="700" font-size="11" fill="var(--primary-container)">4. Gắn nhãn ảnh/video AI</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `Phân loại Rủi ro Pháp luật Số (11.B2.1a)`,
+            accent: false,
+            items: [
+              `<strong>Xâm phạm An ninh mạng:</strong> Dùng AI tạo tin giả gây hoang mang, hoặc tạo <em>Deepfake</em> giả mạo giọng nói, khuôn mặt để lừa đảo, xúc phạm danh dự người khác.`,
+              `<strong>Xâm phạm Sở hữu trí tuệ:</strong> Ép AI sao chép y hệt phong cách độc quyền của họa sĩ/nhạc sĩ đang được bảo hộ bản quyền, hoặc lấy tác phẩm AI nhận vơ do mình vẽ hoàn toàn để thi giải thưởng.`,
+              `<strong>Xâm phạm Dữ liệu cá nhân:</strong> Thu thập, phát tán hình ảnh, thông tin đời tư của bạn bè đưa vào công cụ tạo ảnh/video khi chưa được đồng ý.`
+            ]
+          },
+          {
+            title: `Liêm chính Học thuật &amp; Minh bạch AI (11.B3.MR1a)`,
+            accent: true,
+            items: [
+              `<strong>Không gian lận học thuật:</strong> Nộp nguyên bài văn, bài thuyết trình hay mã nguồn do AI viết mà không tự làm và không ghi chú là vi phạm liêm chính học thuật.`,
+              `<strong>Biên bản khai báo minh bạch AI (AI Disclosure):</strong> Ghi rõ công cụ đã dùng (VD: Gemini/ChatGPT), dùng ở khâu nào (gợi ý dàn ý, tạo ảnh minh họa) và học sinh đã kiểm chứng, chỉnh sửa ra sao.`,
+              `<strong>Gắn nhãn nội dung đa phương tiện:</strong> Ảnh, video tạo bởi AI cần ghi rõ nhãn <em>"Hình ảnh/Video có sử dụng AI tạo sinh"</em> để không gây hiểu nhầm.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Vấn đề đạo đức &amp; bản quyền`, `Hành vi vi phạm`, `Cách thực hiện đúng chuẩn`],
+          rows: [
+            [`Tạo ảnh / video bằng AI`, `Lấy ảnh khuôn mặt bạn học ghép vào video bêu xấu`, `Chỉ dùng nhân vật minh họa chung; xin phép nếu dùng ảnh thật và gắn nhãn AI`],
+            [`Viết báo cáo / tiểu luận`, `Sao chép 100% văn bản AI và ghi tên tác giả là mình`, `Tự nghiên cứu, tự viết và đính kèm mục "Khai báo sử dụng AI"`],
+            [`Bản quyền phong cách`, `Dùng AI nhân bản trái phép tác phẩm đang bán bản quyền`, `Dùng mô tả ý tưởng chung, tôn trọng tác giả gốc và trích nguồn tham khảo`]
+          ]
+        },
+        games: [
+          {
+            id: `l4_g1`,
+            type: `classifier`,
+            title: `Trò chơi 1: Tòa án Đạo đức & Pháp luật Số (11.B2.1a)`,
+            desc: `Phân xử 5 tình huống học đường sau thuộc nhóm vi phạm nào hay là hành vi Hợp lệ & Minh bạch.`,
+            categories: [
+              { id: `cyber`, label: `Vi phạm An ninh mạng / Deepfake` },
+              { id: `ip`, label: `Vi phạm Bản quyền / Liêm chính` },
+              { id: `privacy`, label: `Xâm phạm Dữ liệu cá nhân` },
+              { id: `valid`, label: `Hợp lệ & Minh bạch` }
+            ],
+            items: [
+              {
+                prompt: `Một học sinh dùng công cụ AI giả giọng thầy hiệu trưởng gọi điện trêu chọc và quay video tung lên mạng xã hội.`,
+                answer: `cyber`,
+                explain: `Tạo Deepfake giả mạo danh tính, giọng nói người khác đăng mạng là hành vi vi phạm Luật An ninh mạng và xúc phạm nhân phẩm.`
+              },
+              {
+                prompt: `Nhóm A dùng AI tạo ảnh minh họa cho áp phích tuyên truyền An toàn giao thông, đồng thời ghi dòng chú thích "Ảnh minh họa tạo bởi AI" ở góc dưới.`,
+                answer: `valid`,
+                explain: `Hành vi hoàn toàn hợp lệ, phục vụ mục đích tích cực và gắn nhãn minh bạch đầy đủ.`
+              },
+              {
+                prompt: `Học sinh B chép nguyên bài tiểu luận do LLM tạo ra, xóa hết dấu vết và nộp để dự thi học sinh giỏi.`,
+                answer: `ip`,
+                explain: `Vi phạm nghiêm trọng liêm chính học thuật và gian lận trong thi cử.`
+              },
+              {
+                prompt: `Một bạn tự ý lấy ảnh chân dung và số điện thoại của bạn cùng lớp đưa lên app AI ghép ảnh giải trí công khai mà chưa hỏi ý kiến.`,
+                answer: `privacy`,
+                explain: `Sử dụng hình ảnh và thông tin cá nhân của người khác khi chưa được đồng ý là xâm phạm dữ liệu cá nhân.`
+              },
+              {
+                prompt: `Tải tranh vẽ của một họa sĩ trẻ đang bảo hộ bản quyền lên AI để tạo 20 phiên bản tương tự mang đi bán áo thun.`,
+                answer: `ip`,
+                explain: `Sao chép, khai thác thương mại trái phép dựa trên tác phẩm gốc là xâm phạm quyền sở hữu trí tuệ.`
+              }
+            ]
+          },
+          {
+            id: `l4_g2`,
+            type: `sequence`,
+            title: `Trò chơi 2: Sắp xếp Quy trình Sử dụng AI Liêm chính (5K)`,
+            desc: `Sắp xếp 4 bước sử dụng AI làm dự án học tập từ trên xuống dưới theo đúng trình tự Bộ Quy tắc 5K và Minh bạch AI.`,
+            steps: [
+              `Xác định mục tiêu bài tập và ẩn danh thông tin cá nhân trước khi nhập lệnh vào AI.`,
+              `Đặt câu lệnh gợi ý ý tưởng/dàn ý; kiểm chứng lại mọi số liệu từ nguồn SGK chính thống.`,
+              `Tự biên tập, viết lại nội dung bằng tư duy cá nhân và gắn nhãn ảnh/video AI nếu có.`,
+              `Đính kèm Biên bản khai báo minh bạch AI (nêu rõ công cụ, mục đích, phần tự thực hiện) khi nộp bài.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: `Bài 5`,
+        shortTitle: `Kĩ thuật Prompt`,
+        title: `§5. Kĩ thuật viết prompt cơ bản và nâng cao`,
+        strand: `C`,
+        strandLabel: `Mạch C · Kỹ thuật & Ứng dụng AI`,
+        objectives: [
+          `Vận dụng kĩ thuật Prompting nâng cao đa tầng (Role – Context – Constraint – Output).`,
+          `Chia nhỏ nhiệm vụ phức tạp thành chuỗi Prompt logic (Chain-of-Thought).`
+        ],
+        indicators: [
+          { code: `11.C3.1a`, text: `Thiết lập Prompt đa tầng ép AI trả về kết quả dạng Bảng hay chuỗi JSON/Code.` },
+          { code: `11.C3.1b`, text: `Phân rã nhiệm vụ phức tạp thành chuỗi câu lệnh Prompt logic.` }
+        ],
+        callout: `Một Prompt chất lượng quyết định 80% chất lượng đầu ra của LLM. Hãy dùng cấu trúc 4 tầng R–C–C–O (Vai trò – Ngữ cảnh – Ràng buộc – Định dạng) và chia nhỏ bài toán phức tạp bằng Chain-of-Thought.`,
+        diagramTitle: `Kiến trúc Prompt đa tầng R–C–C–O & Chuỗi tư duy Chain-of-Thought`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc Prompt R-C-C-O và Chain of Thought">
+            <rect x="14" y="20" width="178" height="145" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="103" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary-container)">1. ROLE (Vai trò)</text>
+            <text x="103" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">Định vị chuyên gia</text>
+            <text x="103" y="98" text-anchor="middle" font-size="11" fill="var(--surface-container)">"Bạn là giáo viên</text>
+            <text x="103" y="114" text-anchor="middle" font-size="11" fill="var(--surface-container)">Tin học lớp 11…"</text>
+
+            <rect x="206" y="20" width="186" height="145" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="299" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">2. CONTEXT (Ngữ cảnh)</text>
+            <text x="299" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Mục tiêu &amp; đối tượng</text>
+            <text x="299" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">"Ôn tập bài RAG cho</text>
+            <text x="299" y="114" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">học sinh THPT…"</text>
+
+            <rect x="406" y="20" width="194" height="145" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="503" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">3. CONSTRAINT (Ràng buộc)</text>
+            <text x="503" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Giới hạn &amp; điều kiện</text>
+            <text x="503" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">"Tối đa 150 từ, không</text>
+            <text x="503" y="114" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">bịa số liệu, tiếng Việt"</text>
+
+            <rect x="614" y="20" width="192" height="145" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="710" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-primary-container)">4. OUTPUT (Đầu ra)</text>
+            <text x="710" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">Hình thức kết quả</text>
+            <text x="710" y="98" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">"Trình bày dạng Bảng</text>
+            <text x="710" y="114" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">3 cột hoặc mã JSON"</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `Mô hình Prompt đa tầng R–C–C–O (11.C3.1a)`,
+            accent: false,
+            items: [
+              `<strong>R — Role (Vai trò):</strong> Giao cho AI vai trò cụ thể (giáo viên, lập trình viên Python, biên tập viên) để định hướng văn phong và độ sâu kiến thức.`,
+              `<strong>C — Context (Ngữ cảnh):</strong> Cung cấp đầu vào, đối tượng người đọc và mục tiêu sử dụng.`,
+              `<strong>C — Constraint (Ràng buộc):</strong> Giới hạn số chữ, giọng điệu, yêu cầu không suy đoán thông tin thiếu.`,
+              `<strong>O — Output (Định dạng):</strong> Ép cấu trúc đầu ra chính xác: <em>Bảng Markdown, chuỗi JSON, code Python hoặc danh sách đánh số</em>.`
+            ]
+          },
+          {
+            title: `Chain-of-Thought &amp; Phân rã Chuỗi Prompt (11.C3.1b)`,
+            accent: true,
+            items: [
+              `<strong>Chain-of-Thought (Chuỗi tư duy):</strong> Thêm chỉ dẫn <em>"Hãy phân tích từng bước một trước khi đưa ra kết luận cuối cùng"</em> giúp giảm lỗi suy luận logic và toán học.`,
+              `<strong>Phân rã nhiệm vụ phức tạp (Prompt Chaining):</strong> Thay vì dồn 5 yêu cầu vào 1 câu lệnh dài dễ khiến AI bỏ sót, hãy chia thành chuỗi 3–4 bước: <em>Bước 1: Lập dàn ý → Bước 2: Phát triển nội dung → Bước 3: Chuyển sang định dạng Bảng/JSON</em>.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Kĩ thuật`, `Ví dụ câu lệnh`, `Hiệu quả mang lại`],
+          rows: [
+            [`Prompt đơn sơ`, `"Nói về mạng nơ-ron đi."`, `Lan man, quá dài hoặc quá hàn lâm, khó dùng ngay`],
+            [`Prompt đa tầng R–C–C–O`, `"Bạn là GV Tin 11 (R). Giải thích RAG cho học sinh ôn thi (C). Tối đa 120 từ (C). Trả về bảng 3 bước (O)."`, `Đúng trọng tâm, đúng trình độ, định dạng bảng dùng được ngay`],
+            [`Chain-of-Thought`, `"Hãy giải bài toán này theo từng bước: phân tích đầu vào, lập công thức, kiểm tra kết quả."`, `Hạn chế nhảy cóc sai logic, dễ kiểm tra từng bước`]
+          ]
+        },
+        games: [
+          {
+            id: `l5_g1`,
+            type: `promptBuilder`,
+            title: `Trò chơi 1: Xưởng lắp ráp Prompt 4 tầng (R–C–C–O)`,
+            desc: `Mục tiêu: Tạo một Prompt hoàn chỉnh để yêu cầu AI xuất ra dữ liệu so sánh thuật toán Sắp xếp nổi bọt và Sắp xếp chọn dạng Bảng/JSON chuẩn cho học sinh lớp 11. Hãy ghép đúng 4 tầng rồi bấm "Chạy mô phỏng Prompt"!`
+          },
+          {
+            id: `l5_g2`,
+            type: `sequence`,
+            title: `Trò chơi 2: Sắp xếp Chuỗi Prompt Phân rã Nhiệm vụ (11.C3.1b)`,
+            desc: `Để AI hỗ trợ xây dựng một Cẩm nang An toàn số hoàn chỉnh bằng kĩ thuật phân rã nhiệm vụ (Prompt Chaining), hãy sắp xếp 4 câu lệnh theo đúng thứ tự logic.`,
+            steps: [
+              `Bước 1 (Lập khung): Đề xuất 4 chủ đề cốt lõi cho Cẩm nang An toàn số dành cho học sinh THPT.`,
+              `Bước 2 (Triển khai): Với mỗi chủ đề vừa duyệt, liệt kê 3 tình huống rủi ro thực tế và cách phòng tránh.`,
+              `Bước 3 (Kiểm định): Rà soát lại nội dung đã viết dựa trên Luật An ninh mạng và loại bỏ ví dụ mơ hồ.`,
+              `Bước 4 (Định dạng): Chuyển toàn bộ kết quả đã kiểm chứng thành bảng tóm tắt 3 cột và xuất bản tóm tắt JSON.`
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: `Bài 6`,
+        shortTitle: `Sáng tạo Nội dung`,
+        title: `§6. Mô hình ngôn ngữ lớn sáng tạo nội dung`,
+        strand: `C`,
+        strandLabel: `Mạch C · Kỹ thuật & Ứng dụng AI`,
+        objectives: [
+          `Sử dụng LLM khởi tạo và định dạng nội dung văn bản số phức tạp (kịch bản truyền thông, dàn ý báo cáo, bảng biểu dữ liệu, mã lệnh).`,
+          `Đánh giá, chỉnh sửa và cấu trúc lại nội dung AI gợi ý.`
+        ],
+        indicators: [
+          { code: `11.C3.2a`, text: `Khai thác LLM khởi tạo các định dạng nội dung số phức tạp đáp ứng mục tiêu học tập cụ thể.` },
+          { code: `11.C3.2b`, text: `Kiểm tra, tinh chỉnh và định dạng lại nội dung do LLM tạo ra.` }
+        ],
+        callout: `LLM giúp khởi tạo nhanh các định dạng nội dung số phức tạp (kịch bản phân cảnh, dàn ý báo cáo, bảng dữ liệu), nhưng chất lượng sản phẩm cuối cùng phụ thuộc vào năng lực Đánh giá – Biên tập – Tinh chỉnh của bạn.`,
+        diagramTitle: `Quy trình 3 bước Sáng tạo & Tinh chỉnh Nội dung số cùng LLM`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình sáng tạo và tinh chỉnh nội dung số">
+            <rect x="16" y="26" width="234" height="132" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="133" y="54" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary)">1. KHỞI TẠO ĐỊNH DẠNG</text>
+            <text x="133" y="80" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">• Kịch bản truyền thông</text>
+            <text x="133" y="100" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">• Dàn ý báo cáo khoa học</text>
+            <text x="133" y="120" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">• Bảng dữ liệu / Mã lệnh</text>
+            <text x="133" y="142" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">(Bản nháp thô ban đầu)</text>
+
+            <line x1="250" y1="92" x2="280" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="280,86 292,92 280,98" fill="var(--outline)"/>
+
+            <rect x="294" y="26" width="234" height="132" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="411" y="54" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-primary-container)">2. KIỂM TRA &amp; ĐÁNH GIÁ</text>
+            <text x="411" y="80" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">• Rà soát số liệu ảo giác</text>
+            <text x="411" y="100" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">• Cắt câu sáo rỗng, lặp ý</text>
+            <text x="411" y="120" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">• Đối chiếu mục tiêu bài học</text>
+            <text x="411" y="142" text-anchor="middle" font-weight="700" font-size="10.5" fill="var(--primary)">(Bộ lọc chất lượng)</text>
+
+            <line x1="528" y1="92" x2="558" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="558,86 570,92 558,98" fill="var(--outline)"/>
+
+            <rect x="572" y="26" width="234" height="132" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="689" y="54" text-anchor="middle" font-weight="700" font-size="13" fill="var(--primary-container)">3. TINH CHỈNH &amp; CẤU TRÚC</text>
+            <text x="689" y="80" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">• Chuẩn hóa giọng điệu tự nhiên</text>
+            <text x="689" y="100" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">• Định dạng lại bảng / slide</text>
+            <text x="689" y="120" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">• Thêm dấu ấn thực tế lớp học</text>
+            <text x="689" y="142" text-anchor="middle" font-size="10.5" fill="var(--primary-container)">+ Khai báo minh bạch AI</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `Các định dạng nội dung số phức tạp (11.C3.2a)`,
+            accent: false,
+            items: [
+              `<strong>Kịch bản truyền thông / Video ngắn:</strong> Yêu cầu chia cột rõ ràng: <em>Cảnh | Thời lượng (giây) | Hình ảnh gợi ý | Lời thoại / Phụ đề</em>.`,
+              `<strong>Dàn ý báo cáo nghiên cứu:</strong> Cấu trúc phân cấp tiêu đề (I, 1.1, 1.2), mục tiêu, phương pháp, kết quả dự kiến.`,
+              `<strong>Bảng biểu dữ liệu &amp; Mã cấu trúc:</strong> Bảng so sánh đa tiêu chí, CSV, Markdown hoặc mã HTML/JSON dùng cho trình bày.`
+            ]
+          },
+          {
+            title: `Kĩ năng Đánh giá &amp; Tinh chỉnh nội dung AI (11.C3.2b)`,
+            accent: true,
+            items: [
+              `<strong>Nhận diện "văn phong AI":</strong> Các cụm từ sáo rỗng, mở đầu dài dòng (<em>"Trong thế giới ngày nay, không thể phủ nhận rằng…"</em>), lặp cấu trúc câu.`,
+              `<strong>Tinh chỉnh cấu trúc:</strong> Rút gọn đoạn văn thừa chữ thành gạch đầu dòng hoặc bảng; thay ví dụ chung chung bằng số liệu thực tế tại trường/địa phương.`,
+              `<strong>Kiểm tra tính nhất quán:</strong> Tổng thời lượng kịch bản có khớp 60 giây không? Các cột bảng có đồng nhất đơn vị đo không?`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Mục tiêu sử dụng`, `Định dạng yêu cầu LLM tạo`, `Điểm cần con người tinh chỉnh`],
+          rows: [
+            [`Quay video tuyên truyền 60 giây`, `Bảng kịch bản phân cảnh 4 cột`, `Cân chỉnh lại độ dài lời thoại đọc thực tế vừa 60 giây`],
+            [`Thuyết trình nhóm môn Tin`, `Dàn ý slide theo từng trang`, `Lọc bỏ chữ dày đặc, giữ mỗi slide 1 ý chính + số liệu thật`],
+            [`So sánh 3 công cụ AI`, `Bảng đối sánh theo tiêu chí`, `Kiểm tra lại tính năng hiện tại (tránh thông số lỗi thời)`]
+          ]
+        },
+        games: [
+          {
+            id: `l6_g1`,
+            type: `inspector`,
+            title: `Trò chơi 1: Biên tập viên Sắc bén (11.C3.2b)`,
+            desc: `Dưới đây là bản nháp kịch bản giới thiệu CLB AI của trường dài 45 giây do LLM vừa xuất. Hãy click chọn ĐÚNG 2 đoạn đang mắc lỗi (1 đoạn văn phong sáo rỗng dài dòng và 1 đoạn sai số liệu/thời lượng) rồi bấm Kiểm tra!`,
+            segments: [
+              { id: `s1`, text: `[00–10s] Cảnh toàn sân trường buổi sáng. Lời thoại: "Bạn có biết AI đang giúp học sinh trường mình học Tin học thú vị hơn mỗi ngày không?"`, isBug: false },
+              { id: `s2`, text: `[10–25s] Lời thoại: "Trong kỷ nguyên số đang chuyển mình mạnh mẽ không thể phủ nhận của thế giới hiện đại ngày nay, việc đi sâu vào khám phá sức mạnh tiềm ẩn vô hạn của trí tuệ nhân tạo là điều vô cùng cấp thiết và đáng lưu tâm."`, isBug: true },
+              { id: `s3`, text: `[25–35s] Cảnh học sinh thực hành gỡ lỗi Python. Phụ đề: "CLB AI sinh hoạt chiều thứ 5 hằng tuần tại Phòng Tin 2."`, isBug: false },
+              { id: `s4`, text: `[35–95s] Cảnh kết video dài 60 giây thêm vào cuối clip (tổng thời lượng vượt 95 giây dù yêu cầu chỉ 45 giây) và trích dẫn trường có 5.000 máy tính lượng tử.`, isBug: true }
+            ],
+            explain: `Đoạn 2 mắc lỗi "văn phong AI" sáo rỗng, dài dòng tốn thời lượng đọc; Đoạn 4 vừa vượt quá khung 45 giây vừa chứa số liệu ảo giác (5.000 máy tính lượng tử).`
+          },
+          {
+            id: `l6_g2`,
+            type: `quiz`,
+            title: `Trò chơi 2: Chọn Định dạng Đầu ra Tối ưu (11.C3.2a)`,
+            desc: `Lựa chọn định dạng cấu trúc số hiệu quả nhất khi khai thác LLM cho 4 tình huống học tập.`,
+            questions: [
+              {
+                q: `Nhóm bạn chuẩn bị quay một video tuyên truyền phòng chống lừa đảo Deepfake dài 1 phút. Nên yêu cầu LLM xuất nội dung theo định dạng nào?`,
+                options: [
+                  `Một đoạn văn xuôi liền mạch không xuống dòng dài 800 chữ.`,
+                  `Bảng kịch bản phân cảnh gồm các cột: STT cảnh, Thời lượng (giây), Góc quay/Hình ảnh, Lời thoại &amp; Phụ đề.`,
+                  `Một đoạn mã Python in ra dòng chữ chào mừng.`,
+                  `Danh sách 50 từ khóa rời rạc.`
+                ],
+                correct: 1,
+                explain: `Bảng kịch bản phân cảnh giúp người quay, người đọc thoại và người dựng phim phối hợp chính xác theo từng giây.`
+              },
+              {
+                q: `Khi yêu cầu LLM tạo bảng dữ liệu thống kê điểm ôn tập để nhập thẳng vào phần mềm bảng tính (Excel/Sheets), định dạng văn bản nào tiện lợi nhất?`,
+                options: [
+                  `Định dạng CSV (ngăn cách bằng dấu phẩy) hoặc Bảng Markdown.`,
+                  `Đoạn thơ lục bát.`,
+                  `Đoạn văn miêu tả dài 3 trang.`,
+                  `Chữ viết hoa toàn bộ không dấu.`
+                ],
+                correct: 0,
+                explain: `CSV và Bảng Markdown có thể dán trực tiếp vào Excel/Google Sheets mà giữ nguyên cấu trúc cột, hàng.`
+              },
+              {
+                q: `Dấu hiệu nào cho thấy một học sinh ĐÃ thực hiện bước "Tinh chỉnh và cấu trúc lại" sản phẩm từ AI thay vì chép thô?`,
+                options: [
+                  `Bài viết vẫn còn nguyên câu "Tôi là mô hình ngôn ngữ AI, dưới đây là…".`,
+                  `Giữ nguyên các mục gạch đầu dòng giống hệt nhau và thiếu ví dụ thực tế của lớp.`,
+                  `Đã cắt bỏ câu sáo rỗng, kiểm chứng số liệu với SGK, bổ sung ví dụ thực tiễn địa phương và điều chỉnh bố cục rõ ràng.`,
+                  `Chỉ đổi màu chữ từ đen sang xanh.`
+                ],
+                correct: 2,
+                explain: `Tinh chỉnh thực chất là kiểm chứng thông tin, biên tập giọng văn tự nhiên và điều chỉnh cấu trúc phù hợp người đọc.`
+              },
+              {
+                q: `Khi dùng LLM lập dàn ý báo cáo dự án AI nhóm, bước nào cần thực hiện NGAY SAU KHI AI xuất dàn ý?`,
+                options: [
+                  `Thảo luận nhóm để đánh giá tính hợp lí, lược bỏ mục thừa và phân công người phụ trách từng mục.`,
+                  `Nộp luôn dàn ý đó làm báo cáo hoàn chỉnh.`,
+                  `Xóa hết tài liệu tham khảo đã chuẩn bị.`,
+                  `Không cần đọc lại vì AI tự sắp xếp chuẩn.`
+                ],
+                correct: 0,
+                explain: `Dàn ý của AI là điểm khởi đầu; nhóm cần rà soát lại cho khớp mục tiêu bài toán thực tế và phân công rõ ràng.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        code: `Bài 7`,
+        shortTitle: `Kĩ thuật RAG`,
+        title: `§7. Giới thiệu về RAG và tra cứu tài liệu`,
+        strand: `C`,
+        strandLabel: `Mạch C · Kỹ thuật & Ứng dụng AI`,
+        objectives: [
+          `Trình bày ở mức khái niệm nguyên lý kĩ thuật RAG (Retrieval-Augmented Generation) và giải thích lý do RAG giúp giảm ảo giác thông tin.`,
+          `Thao tác công cụ AI RAG tra cứu, tóm tắt chính xác từ tệp tài liệu cho trước.`
+        ],
+        indicators: [
+          { code: `11.C3.MR4a`, text: `Giải thích cơ chế RAG và lý do RAG giúp triệt tiêu ảo giác thông tin.` },
+          { code: `11.C3.MR4b`, text: `Tải tệp tài liệu (PDF/Docx/Link) lên công cụ RAG và truy xuất, tóm tắt chính xác.` }
+        ],
+        callout: `RAG (Retrieval-Augmented Generation — Tạo sinh tăng cường truy xuất) "neo" mô hình LLM vào kho tài liệu thật do bạn cung cấp (PDF/Docx/Link), giúp câu trả lời chính xác, cập nhật và có trích dẫn nguồn, từ đó giảm mạnh ảo giác thông tin.`,
+        diagramTitle: `Kiến trúc 3 bước của Kĩ thuật RAG (11.C3.MR4a)`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nguyên lý RAG">
+            <rect x="14" y="22" width="160" height="146" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="94" y="48" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary)">TÀI LIỆU NGUỒN</text>
+            <text x="94" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">PDF · Docx · Link</text>
+            <text x="94" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">(SGK, Nội quy,</text>
+            <text x="94" y="114" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Văn bản mới)</text>
+            <text x="94" y="146" text-anchor="middle" font-weight="700" font-size="11" fill="var(--positive)">✓ Tin cậy 100%</text>
+
+            <line x1="174" y1="95" x2="204" y2="95" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="204,89 216,95 204,101" fill="var(--outline)"/>
+
+            <rect x="218" y="22" width="176" height="146" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="306" y="48" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--on-primary-container)">1. RETRIEVAL</text>
+            <text x="306" y="68" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--primary)">(Truy xuất)</text>
+            <text x="306" y="96" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">Tìm đúng đoạn văn</text>
+            <text x="306" y="114" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">khớp với câu hỏi</text>
+            <text x="306" y="134" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">trong tệp vừa tải lên</text>
+
+            <line x1="394" y1="95" x2="424" y2="95" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="424,89 436,95 424,101" fill="var(--outline)"/>
+
+            <rect x="438" y="22" width="176" height="146" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="526" y="48" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary)">2. AUGMENTATION</text>
+            <text x="526" y="68" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--secondary)">(Bổ sung ngữ cảnh)</text>
+            <text x="526" y="96" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Ghép đoạn trích</text>
+            <text x="526" y="114" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">+ Câu hỏi người dùng</text>
+            <text x="526" y="134" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">thành Prompt đầy đủ</text>
+
+            <line x1="614" y1="95" x2="644" y2="95" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="644,89 656,95 644,101" fill="var(--outline)"/>
+
+            <rect x="658" y="22" width="148" height="146" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="732" y="48" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary-container)">3. GENERATION</text>
+            <text x="732" y="68" text-anchor="middle" font-weight="700" font-size="11.5" fill="var(--on-primary)">(Tạo sinh)</text>
+            <text x="732" y="96" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">LLM tóm tắt chuẩn</text>
+            <text x="732" y="114" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">kèm trích dẫn trang</text>
+            <text x="732" y="138" text-anchor="middle" font-weight="700" font-size="11" fill="var(--primary-container)">→ Giảm ảo giác!</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `Cơ chế 3 bước của RAG (11.C3.MR4a)`,
+            accent: false,
+            items: [
+              `<strong>1. Retrieval (Truy xuất):</strong> Hệ thống chia tài liệu nguồn thành các đoạn nhỏ và tìm chính xác những đoạn liên quan nhất tới câu hỏi.`,
+              `<strong>2. Augmentation (Bổ sung):</strong> Đính kèm nguyên văn các đoạn trích xác thực đó vào ngữ cảnh của Prompt.`,
+              `<strong>3. Generation (Tạo sinh):</strong> LLM chỉ tổng hợp câu trả lời dựa trên tài liệu được cấp và gắn trích dẫn (citation) về đúng trang/mục nguồn.`
+            ]
+          },
+          {
+            title: `Vì sao RAG triệt tiêu Ảo giác &amp; Cách thao tác (11.C3.MR4b)`,
+            accent: true,
+            items: [
+              `<strong>Lý do giảm ảo giác:</strong> Thay vì "đoán mò" từ trí nhớ cũ khi huấn luyện, LLM được đọc trực tiếp dữ liệu thật ngay lúc trả lời. Nếu tài liệu không có, hệ thống sẽ báo "Không tìm thấy trong nguồn".`,
+              `<strong>Thực hành công cụ RAG:</strong> Tải lên tệp PDF/Docx/Link sạch (không chứa dữ liệu mật cá nhân), đặt câu hỏi cụ thể và đối chiếu lại vị trí trích dẫn gốc.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Tiêu chí`, `LLM thuần túy (Không có RAG)`, `Hệ thống AI dùng RAG`],
+          rows: [
+            [`Nguồn trả lời`, `Dựa vào trí nhớ tham số lúc huấn luyện`, `Dựa trực tiếp vào tệp tài liệu PDF/Docx/Link người dùng cấp`],
+            [`Tính cập nhật`, `Dễ bị lỗi thời (Knowledge Cutoff)`, `Cập nhật tức thì ngay khi tải tài liệu mới lên`],
+            [`Độ tin cậy &amp; Trích dẫn`, `Dễ bịa nguồn/số trang (Hallucination)`, `Trả lời sát nguồn và chỉ rõ trích dẫn để kiểm chứng nhanh`]
+          ]
+        },
+        games: [
+          {
+            id: `l7_g1`,
+            type: `sequence`,
+            title: `Trò chơi 1: Lắp ráp Luồng dữ liệu RAG (11.C3.MR4a)`,
+            desc: `Sắp xếp 4 giai đoạn theo đúng thứ tự xử lí của một hệ thống RAG khi học sinh tải tệp PDF Kế hoạch giáo dục và đặt câu hỏi.`,
+            steps: [
+              `Người dùng tải tệp PDF tài liệu nguồn lên hệ thống và nhập câu hỏi cần tra cứu.`,
+              `Bước Retrieval (Truy xuất): Hệ thống tìm và rút trích đúng các đoạn văn bản liên quan trong tệp PDF.`,
+              `Bước Augmentation (Bổ sung): Ghép các đoạn văn bản xác thực vừa tìm được vào ngữ cảnh câu lệnh gửi LLM.`,
+              `Bước Generation (Tạo sinh): LLM tổng hợp câu trả lời chính xác dựa trên đoạn trích và đính kèm trích dẫn nguồn.`
+            ]
+          },
+          {
+            id: `l7_g2`,
+            type: `quiz`,
+            title: `Trò chơi 2: Giải mã Cơ chế & Thực hành RAG (11.C3.MR4b)`,
+            desc: `Trả lời 4 câu hỏi trọng tâm về nguyên lý RAG và cách tra cứu tài liệu chuẩn xác.`,
+            questions: [
+              {
+                q: `Chữ viết tắt RAG là gì?`,
+                options: [
+                  `Random Answer Generator (Bộ sinh câu trả lời ngẫu nhiên).`,
+                  `Retrieval-Augmented Generation (Tạo sinh tăng cường truy xuất).`,
+                  `Rapid Algorithm Graphics (Đồ họa thuật toán nhanh).`,
+                  `Read All Google (Đọc toàn bộ Google).`
+                ],
+                correct: 1,
+                explain: `RAG = Retrieval-Augmented Generation: kết hợp truy xuất tài liệu thật để tăng cường độ chính xác khi tạo sinh văn bản.`
+              },
+              {
+                q: `Tại sao kĩ thuật RAG giúp giảm mạnh hiện tượng ảo giác thông tin của LLM?`,
+                options: [
+                  `Vì RAG xóa bỏ toàn bộ mạng nơ-ron của LLM.`,
+                  `Vì RAG giới hạn và cung cấp sẵn ngữ cảnh tài liệu xác thực ngay trong Prompt, giúp LLM bám sát nguồn và trích dẫn được.`,
+                  `Vì RAG tăng tốc độ gõ phím của người dùng.`,
+                  `Vì RAG biến mọi câu hỏi thành câu hỏi trắc nghiệm.`
+                ],
+                correct: 1,
+                explain: `Khi có đoạn trích dẫn làm căn cứ trực tiếp, LLM không phải suy đoán mò từ trí nhớ cũ.`
+              },
+              {
+                q: `Nếu câu trả lời bạn cần tìm KHÔNG hề xuất hiện trong tệp PDF đã tải lên công cụ RAG chuẩn, hành vi đúng của hệ thống là gì?`,
+                options: [
+                  `Tự bịa ra một câu trả lời cho vừa lòng người hỏi.`,
+                  `Thông báo rõ thông tin đó không có trong các tài liệu nguồn đã cung cấp.`,
+                  `Lấy đại thông tin của một trường khác để điền vào.`,
+                  `Tự động xóa tệp PDF của người dùng.`
+                ],
+                correct: 1,
+                explain: `Hệ thống RAG tốt sẽ từ chối suy đoán ngoài nguồn nếu không truy xuất được dữ liệu khớp.`
+              },
+              {
+                q: `Trước khi tải một tài liệu nội bộ lên công cụ RAG trực tuyến để tóm tắt, học sinh cần chú ý điều gì?`,
+                options: [
+                  `Không cần kiểm tra gì, cứ tải cả bảng điểm và CCCD cá nhân lên.`,
+                  `Kiểm tra tệp không chứa thông tin mật cá nhân và sau khi RAG tóm tắt vẫn bấm vào trích dẫn gốc để đối chiếu.`,
+                  `Đổi tên tệp thành "matkhau.pdf".`,
+                  `Xóa hết bảng biểu trong tài liệu trước khi đọc.`
+                ],
+                correct: 1,
+                explain: `Luôn kết hợp an toàn dữ liệu cá nhân (Bài 3) với kiểm chứng trích dẫn gốc (Human-in-the-loop).`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        code: `Bài 8`,
+        shortTitle: `Hỗ trợ Lập trình`,
+        title: `§8. Mô hình ngôn ngữ lớn hỗ trợ lập trình`,
+        strand: `C`,
+        strandLabel: `Mạch C · Kỹ thuật & Ứng dụng AI`,
+        objectives: [
+          `Sử dụng LLM hỗ trợ đọc hiểu mã nguồn, giải thích thuật toán, tìm lỗi sai (Debugging) và tối ưu hóa đoạn mã lập trình (Python/C++) môn Tin 11.`,
+          `Tự đánh giá, kiểm thử tính chính xác của code AI gợi ý.`
+        ],
+        indicators: [
+          { code: `11.C3.2c`, text: `Đưa đoạn mã bị lỗi vào LLM, phân tích nguyên nhân lỗi và tự chỉnh sửa code chạy thành công.` },
+          { code: `11.C3.2d`, text: `Đánh giá tính tối ưu và độ chính xác của cú pháp code do AI gợi ý.` }
+        ],
+        callout: `LLM là trợ thủ đắc lực giúp giải thích thuật toán, tìm lỗi (Debugging) và gợi ý tối ưu code Python/C++ môn Tin 11. Tuy nhiên, code do AI sinh ra vẫn có thể sai điều kiện biên hoặc dùng cú pháp sai — bạn phải tự đọc hiểu và kiểm thử (Test)!`,
+        diagramTitle: `Chu trình 4 bước Lập trình & Kiểm thử Code cùng LLM (Python/C++)`,
+        diagramSvg: `
+          <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chu trình hỗ trợ lập trình và kiểm thử code cùng AI">
+            <rect x="14" y="24" width="176" height="136" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="102" y="52" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary)">1. GỬI CODE &amp; LỖI</text>
+            <text x="102" y="78" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Dán đoạn mã Python/C++</text>
+            <text x="102" y="98" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">+ Thông báo lỗi (Traceback)</text>
+            <text x="102" y="120" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">+ Input/Output mong muốn</text>
+
+            <line x1="190" y1="92" x2="216" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="216,86 228,92 216,98" fill="var(--outline)"/>
+
+            <rect x="230" y="24" width="180" height="136" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="320" y="52" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--on-primary-container)">2. PHÂN TÍCH LỖI</text>
+            <text x="320" y="78" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">Hỏi nguyên nhân:</text>
+            <text x="320" y="98" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">• Lỗi cú pháp (Syntax)</text>
+            <text x="320" y="116" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">• Lỗi biên mảng / Chia 0</text>
+            <text x="320" y="134" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">• Lỗi logic thuật toán</text>
+
+            <line x1="410" y1="92" x2="436" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="436,86 448,92 436,98" fill="var(--outline)"/>
+
+            <rect x="450" y="24" width="176" height="136" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="538" y="52" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary)">3. TỰ SỬA &amp; TỐI ƯU</text>
+            <text x="538" y="78" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Hiểu thuật toán rồi tự sửa</text>
+            <text x="538" y="98" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Giảm vòng lặp lồng nhau</text>
+            <text x="538" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">(Độ phức tạp O(n))</text>
+
+            <line x1="626" y1="92" x2="652" y2="92" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="652,86 664,92 652,98" fill="var(--outline)"/>
+
+            <rect x="666" y="24" width="140" height="136" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="736" y="52" text-anchor="middle" font-weight="700" font-size="12.5" fill="var(--primary-container)">4. KIỂM THỬ</text>
+            <text x="736" y="78" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">Chạy thử bộ</text>
+            <text x="736" y="98" text-anchor="middle" font-size="11.5" fill="var(--on-primary)">Test Case biên:</text>
+            <text x="736" y="118" text-anchor="middle" font-size="11" fill="var(--primary-container)">n = 0, mảng rỗng,</text>
+            <text x="736" y="134" text-anchor="middle" font-size="11" fill="var(--primary-container)">số âm, dữ liệu lớn</text>
+          </svg>`,
+        theoryCards: [
+          {
+            title: `Debugging &amp; Đọc hiểu Mã nguồn cùng LLM (11.C3.2c)`,
+            accent: false,
+            items: [
+              `<strong>Cách hỏi tìm lỗi chuẩn:</strong> Gửi kèm 3 thứ: (1) Đoạn code; (2) Dòng thông báo lỗi (VD: <code>IndexError</code>, <code>ZeroDivisionError</code>); (3) Kết quả bạn kỳ vọng.`,
+              `<strong>Phân loại lỗi phổ biến lớp 11:</strong> Lỗi cú pháp (thiếu dấu <code>:</code>, sai thụt lề Python, thiếu <code>;</code> C++), lỗi truy cập vượt chỉ số mảng (<code>0</code> đến <code>n-1</code>), lỗi vòng lặp vô hạn.`,
+              `<strong>Đọc hiểu thuật toán:</strong> Yêu cầu AI giải thích từng dòng và vẽ bảng theo dõi biến (Trace table) với bộ dữ liệu nhỏ.`
+            ]
+          },
+          {
+            title: `Kiểm thử &amp; Đánh giá Tính tối ưu Code AI (11.C3.2d)`,
+            accent: true,
+            items: [
+              `<strong>Không copy-paste mù quáng:</strong> AI có thể bịa tên hàm không tồn tại trong thư viện chuẩn hoặc quên xử lí trường hợp đặc biệt.`,
+              `<strong>Kiểm thử biên (Edge Cases):</strong> Luôn chạy thử code với danh sách rỗng <code>[]</code>, <code>n = 0</code>, <code>n = 1</code>, số âm hoặc phần tử trùng nhau.`,
+              `<strong>Đánh giá độ tối ưu:</strong> So sánh cách dùng 2 vòng lặp lồng nhau $O(n^2)$ với cách dùng 1 vòng lặp / tập hợp (<code>set</code>, <code>dict</code>) $O(n)$ khi dữ liệu lớn.`
+            ]
+          }
+        ],
+        comparisonTable: {
+          headers: [`Tình huống lập trình`, `Lỗi hay gặp khi nhờ AI`, `Cách học sinh kiểm chứng`],
+          rows: [
+            [`Tìm phần tử lớn nhất mảng A`, `Code AI khởi tạo max_val = 0 nên sai khi mảng toàn số âm`, `Chạy thử Test case mảng toàn số âm [-5, -2, -9]; sửa thành max_val = A[0]`],
+            [`Tính trung bình cộng các số dương`, `Không kiểm tra trường hợp không có số dương nào (chia cho 0)`, `Kiểm tra nhánh count == 0 trước khi thực hiện phép chia`],
+            [`Tìm cặp số có tổng bằng K`, `AI viết 2 vòng lặp lồng nhau chạy chậm khi n = 100.000`, `Hỏi AI cách tối ưu bằng tập hợp (set/map) để giảm độ phức tạp`]
+          ]
+        },
+        games: [
+          {
+            id: `l8_g1`,
+            type: `quiz`,
+            title: `Trò chơi 1: Săn Bug Code Python/C++ cùng AI (11.C3.2c)`,
+            desc: `Phân tích 4 đoạn mã lập trình lớp 11 dưới đây, xác định nguyên nhân lỗi và chọn bản sửa chạy thành công!`,
+            questions: [
+              {
+                q: `Đoạn mã Python tính tổng từ 1 đến n cho kết quả thiếu số n. Lỗi nằm ở đâu?`,
+                code: `n = int(input())\ns = 0\nfor i in range(1, n):\n    s = s + i\nprint(s)`,
+                options: [
+                  `Thiếu dấu ngoặc ở lệnh print(s).`,
+                  `Hàm range(1, n) chỉ chạy từ 1 đến n - 1, cần sửa thành range(1, n + 1).`,
+                  `Biến s phải khởi tạo bằng 1.`,
+                  `Không thể dùng hàm int(input()) trong Python.`
+                ],
+                correct: 1,
+                explain: `Trong Python, range(start, stop) dừng trước giá trị stop, nên phải dùng range(1, n + 1) để tính cả n.`
+              },
+              {
+                q: `Đoạn mã Python tìm số lớn nhất trong danh sách A bị sai với A = [-10, -4, -7]. Nguyên nhân là gì?`,
+                code: `A = [-10, -4, -7]\nlon_nhat = 0\nfor x in A:\n    if x > lon_nhat:\n        lon_nhat = x\nprint(lon_nhat)`,
+                options: [
+                  `Khởi tạo lon_nhat = 0 lớn hơn mọi số âm trong A, nên kết quả in ra 0 (không có trong A); cần sửa thành lon_nhat = A[0].`,
+                  `Vòng lặp for không duyệt được số âm.`,
+                  `Dấu > cần đổi thành dấu <.`,
+                  `Danh sách A không được có 3 phần tử.`
+                ],
+                correct: 0,
+                explain: `Lỗi kinh điển về giá trị khởi tạo: luôn khởi tạo lon_nhat = A[0] (sau khi kiểm tra A khác rỗng).`
+              },
+              {
+                q: `Đoạn mã C++ duyệt mảng n phần tử gây lỗi truy cập ngoài vùng nhớ (Out of bounds). Dòng nào sai?`,
+                code: `int a[5] = {2, 4, 6, 8, 10};\nfor (int i = 0; i <= 5; i++) {\n    cout << a[i] << " ";\n}`,
+                options: [
+                  `Khai báo int a[5] bị sai cú pháp.`,
+                  `Điều kiện i <= 5 khiến vòng lặp truy cập tới a[5] ngoài phạm vi chỉ số 0..4; cần sửa thành i < 5.`,
+                  `Phải viết i-- thay vì i++.`,
+                  `Thiếu dấu chấm phẩy sau dấu ngoặc nhọn đóng.`
+                ],
+                correct: 1,
+                explain: `Mảng 5 phần tử trong C++ có chỉ số từ 0 đến 4, điều kiện đúng là i < 5.`
+              },
+              {
+                q: `Đoạn code Python tính trung bình cộng các số chẵn trong danh sách A có thể gặp lỗi dừng chương trình (ZeroDivisionError) khi nào?`,
+                code: `dem = 0\ntong = 0\nfor x in A:\n    if x % 2 == 0:\n        tong += x\n        dem += 1\nprint(tong / dem)`,
+                options: [
+                  `Khi danh sách A toàn số chẵn.`,
+                  `Khi danh sách A không có số chẵn nào (dem == 0) dẫn tới phép chia cho 0.`,
+                  `Khi số phần tử của A lớn hơn 10.`,
+                  `Khi trong A có số 0.`
+                ],
+                correct: 1,
+                explain: `Luôn phải kiểm tra if dem > 0: trước khi thực hiện phép chia tong / dem.`
+              }
+            ]
+          },
+          {
+            id: `l8_g2`,
+            type: `quiz`,
+            title: `Trò chơi 2: Đánh giá & Kiểm thử Code AI gợi ý (11.C3.2d)`,
+            desc: `Rèn kĩ năng đánh giá tính tối ưu và chọn bộ Test case biên để kiểm chứng code do LLM sinh ra.`,
+            questions: [
+              {
+                q: `Khi LLM gợi ý một đoạn code Python kiểm tra số nguyên tố n, bộ Test case biên nào BẮT BUỘC bạn nên thử để bắt lỗi ẩn?`,
+                options: [
+                  `Chỉ thử mỗi số n = 7 rồi kết luận code hoàn hảo.`,
+                  `Thử các giá trị biên như n = 0, n = 1, n = 2, n = -5 và một hợp số như n = 9 hoặc n = 15.`,
+                  `Chỉ thử các số chẵn lớn hơn 100.`,
+                  `Không cần chạy thử vì code AI viết trông rất gọn.`
+                ],
+                correct: 1,
+                explain: `Nhiều đoạn code sinh tự động quên điều kiện n < 2 (n = 0, 1 hoặc số âm) hoặc chia hết ở bước căn bậc hai (n = 9).`
+              },
+              {
+                q: `AI viết hàm kiểm tra xem danh sách 100.000 phần tử có chứa phần tử trùng lặp hay không bằng 2 vòng lặp for lồng nhau. Nhận xét nào đúng về tính tối ưu?`,
+                options: [
+                  `Code đạt tối ưu tuyệt đối, không thể nhanh hơn.`,
+                  `Độ phức tạp O(n²) sẽ chạy rất chậm với n = 100.000; có thể tối ưu về O(n) bằng cấu trúc tập hợp (set).`,
+                  `2 vòng lặp luôn chạy nhanh hơn 1 vòng lặp.`,
+                  `Chỉ cần đổi tên biến i, j là code chạy nhanh gấp đôi.`
+                ],
+                correct: 1,
+                explain: `Với n = 100.000, O(n²) thực hiện tới ~10 tỉ phép toán gây quá thời gian; dùng set() giảm xuống O(n).`
+              },
+              {
+                q: `Trong giờ thực hành Tin 11, nếu AI trả lời sửa lỗi bằng một thư viện ngoài lạ hoắc khiến máy báo "ModuleNotFoundError", bạn nên làm gì?`,
+                options: [
+                  `Bỏ bài tập đó vì máy tính bị hỏng.`,
+                  `Yêu cầu LLM chỉ sử dụng cú pháp và thư viện chuẩn cơ bản của Python/C++ lớp 11, không cài gói ngoài.`,
+                  `Tải bừa tập tin lạ từ trang không rõ nguồn gốc.`,
+                  `Sửa tên lỗi trong màn hình báo cáo.`
+                ],
+                correct: 1,
+                explain: `Thêm ràng buộc (Constraint) yêu cầu chỉ dùng thư viện chuẩn giúp code chạy ổn định trong môi trường học tập.`
+              },
+              {
+                q: `Cách gửi thông tin lỗi vào LLM hiệu quả nhất để tìm bug nhanh (11.C3.2c) là gì?`,
+                options: [
+                  `Chỉ gõ: "Code em bị lỗi rồi sửa hộ em".`,
+                  `Gửi đoạn code bị lỗi + nguyên văn thông báo lỗi (Traceback) + bộ dữ liệu đầu vào đang bị sai kết quả.`,
+                  `Chụp ảnh bàn phím máy tính.`,
+                  `Chỉ gửi dòng print cuối cùng.`
+                ],
+                correct: 1,
+                explain: `Đầy đủ Code + Traceback + Test case sai giúp LLM xác định chính xác dòng lỗi và nguyên nhân.`
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* Prompt Builder Data for Lesson 5 Game 1 */
+    const L5_BUILDER_DATA = {
+      roles: [
+        { id: `weak`, text: `Hãy nói chuyện như một người bạn bình thường.`, score: 1, label: `Chưa định vị chuyên môn` },
+        { id: `good`, text: `Bạn là giáo viên Tin học lớp 11 giàu kinh nghiệm sư phạm.`, score: 25, label: `Chuẩn Role` }
+      ],
+      contexts: [
+        { id: `weak`, text: `Giúp tôi phần sắp xếp.`, score: 1, label: `Ngữ cảnh mơ hồ` },
+        { id: `good`, text: `Hãy so sánh thuật toán Sắp xếp nổi bọt và Sắp xếp chọn cho học sinh đang ôn thi giữa kì.`, score: 25, label: `Chuẩn Context` }
+      ],
+      constraints: [
+        { id: `weak`, text: `Viết càng dài càng tốt.`, score: 1, label: `Thiếu ràng buộc chất lượng` },
+        { id: `good`, text: `Giải thích ngắn gọn dưới 120 từ, dùng tiếng Việt dễ hiểu, không bỏ sót độ phức tạp thời gian.`, score: 25, label: `Chuẩn Constraint` }
+      ],
+      outputs: [
+        { id: `weak`, text: `Trả lời tùy ý thành một đoạn văn dài.`, score: 1, label: `Định dạng khó tra cứu` },
+        { id: `good`, text: `Trình bày kết quả dưới dạng Bảng 3 cột (Tiêu chí | Nổi bọt | Chọn) kèm một khối JSON tóm tắt.`, score: 25, label: `Chuẩn Output Bảng/JSON` }
+      ]
+    };
+
+    /* App State */
+    let appState = {
+      currentLesson: 1,
+      currentTab: `theory`,
+      activeGameIndex: {},
+      completedTheory: [],
+      gameScores: {},
+      streak: 0,
+      bestStreak: 0,
+      strandFilter: `all`,
+      l5Selections: { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false }
+    };
+
+    /* Session runtime state for interactive games (resets per replay or persists cleanly) */
+    const runtimeGames = {};
+
+    function getLessonById(id) {
+      return LESSONS.find(function (l) { return l.id === id; }) || LESSONS[0];
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore silent save failure in offline standalone preview
+      }
+    }
+
+    function restoreState(saved) {
+      if (typeof saved.currentLesson === `number` && saved.currentLesson >= 1 && saved.currentLesson <= 8) {
+        appState.currentLesson = saved.currentLesson;
+      }
+      if (saved.currentTab === `theory` || saved.currentTab === `games`) {
+        appState.currentTab = saved.currentTab;
+      }
+      if (saved.activeGameIndex && typeof saved.activeGameIndex === `object`) {
+        appState.activeGameIndex = saved.activeGameIndex;
+      }
+      if (Array.isArray(saved.completedTheory)) {
+        appState.completedTheory = saved.completedTheory;
+      }
+      if (saved.gameScores && typeof saved.gameScores === `object`) {
+        appState.gameScores = saved.gameScores;
+      }
+      if (typeof saved.streak === `number`) appState.streak = saved.streak;
+      if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+      if (typeof saved.strandFilter === `string`) appState.strandFilter = saved.strandFilter;
+      if (saved.l5Selections && typeof saved.l5Selections === `object`) {
+        appState.l5Selections = Object.assign({}, appState.l5Selections, saved.l5Selections);
+      }
+    }
+
+    function computeStats() {
+      const theoryDone = appState.completedTheory.length;
+      const gamesDone = Object.keys(appState.gameScores).length;
+      let totalScore = 0;
+      Object.keys(appState.gameScores).forEach(function (k) {
+        totalScore += Number(appState.gameScores[k]) || 0;
+      });
+      return { theoryDone: theoryDone, gamesDone: gamesDone, totalScore: totalScore };
+    }
+
+    function getLessonGameScore(lessonId) {
+      const lesson = getLessonById(lessonId);
+      let s = 0;
+      lesson.games.forEach(function (g) {
+        if (typeof appState.gameScores[g.id] === `number`) {
+          s += appState.gameScores[g.id];
+        }
+      });
+      return s;
+    }
+
+    function updateStatsUI() {
+      const stats = computeStats();
+      const elTheory = document.getElementById(`kpi-theory`);
+      const elGames = document.getElementById(`kpi-games`);
+      const elScore = document.getElementById(`kpi-score`);
+      const elStreak = document.getElementById(`kpi-streak`);
+      const elBest = document.getElementById(`kpi-best-streak`);
+      const elLessonPill = document.getElementById(`lesson-score-text`);
+
+      if (elTheory) elTheory.textContent = `${stats.theoryDone} / 8`;
+      if (elGames) elGames.textContent = `${stats.gamesDone} / 16`;
+      if (elScore) elScore.textContent = `${stats.totalScore} đ`;
+      if (elStreak) elStreak.textContent = `${appState.streak}`;
+      if (elBest) elBest.textContent = `${appState.bestStreak}`;
+      if (elLessonPill) elLessonPill.textContent = `Điểm bài này: ${getLessonGameScore(appState.currentLesson)} đ`;
+    }
+
+    function renderLessonTabs() {
+      const container = document.getElementById(`lesson-tabs-grid`);
+      if (!container) return;
+      container.innerHTML = LESSONS.map(function (lesson) {
+        const isSelected = lesson.id === appState.currentLesson;
+        const theoryChecked = appState.completedTheory.indexOf(lesson.id) !== -1;
+        const gamesCount = lesson.games.filter(function (g) {
+          return typeof appState.gameScores[g.id] === `number`;
+        }).length;
+        const statusText = (theoryChecked && gamesCount === 2)
+          ? `✓ Hoàn tất`
+          : `LT: ${theoryChecked ? `✓` : `–`} · TC: ${gamesCount}/2`;
+        const doneClass = (theoryChecked && gamesCount === 2) ? `done` : ``;
+        return `
+          <button
+            type="button"
+            class="lesson-tab-btn"
+            role="tab"
+            aria-selected="${isSelected ? `true` : `false`}"
+            onclick="selectLesson(${lesson.id}, true)"
+          >
+            <div class="lesson-tab-top">
+              <span class="lesson-num">${lesson.code} · Mạch ${lesson.strand}</span>
+              <span class="lesson-status-dot ${doneClass}">${statusText}</span>
+            </div>
+            <span class="lesson-tab-name">${lesson.shortTitle}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectLesson(lessonId, shouldScroll) {
+      appState.currentLesson = lessonId;
+      renderLessonTabs();
+      renderActiveLesson();
+      renderOverviewMatrix();
+      updateStatsUI();
+      saveState();
+      if (shouldScroll) {
+        const stage = document.querySelector(`.lesson-stage`);
+        if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function stepLesson(delta) {
+      const next = appState.currentLesson + delta;
+      if (next >= 1 && next <= 8) {
+        selectLesson(next, true);
+      }
+    }
+
+    function switchModeTab(tabName) {
+      appState.currentTab = tabName;
+      const btnTheory = document.getElementById(`tab-btn-theory`);
+      const btnGames = document.getElementById(`tab-btn-games`);
+      const panelTheory = document.getElementById(`panel-theory`);
+      const panelGames = document.getElementById(`panel-games`);
+
+      if (btnTheory) btnTheory.setAttribute(`aria-selected`, tabName === `theory` ? `true` : `false`);
+      if (btnGames) btnGames.setAttribute(`aria-selected`, tabName === `games` ? `true` : `false`);
+      if (panelTheory) panelTheory.hidden = (tabName !== `theory`);
+      if (panelGames) panelGames.hidden = (tabName !== `games`);
+
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function jumpToActiveGames() {
+      switchModeTab(`games`);
+      const stage = document.querySelector(`.mode-tabs-bar`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function renderActiveLesson() {
+      const lesson = getLessonById(appState.currentLesson);
+      const bannerMeta = document.getElementById(`lesson-banner-meta`);
+      const titleEl = document.getElementById(`active-lesson-title`);
+      const objEl = document.getElementById(`lesson-objectives`);
+      const indEl = document.getElementById(`lesson-indicators`);
+      const prevBtn = document.getElementById(`prev-lesson-btn`);
+      const nextBtn = document.getElementById(`next-lesson-btn`);
+      const pagerInd = document.getElementById(`pager-indicator`);
+
+      const strandClass = lesson.strand === `A` ? `strand-a` : (lesson.strand === `B` ? `strand-b` : `strand-c`);
+
+      if (bannerMeta) {
+        bannerMeta.innerHTML = `
+          <span class="strand-pill ${strandClass}">${lesson.strandLabel}</span>
+          <span class="code-badge">${lesson.code} / 8</span>
+        `;
+      }
+      if (titleEl) titleEl.textContent = lesson.title;
+      if (objEl) {
+        objEl.innerHTML = lesson.objectives.map(function (o) { return `<li>${o}</li>`; }).join(``);
+      }
+      if (indEl) {
+        indEl.innerHTML = lesson.indicators.map(function (ind) {
+          return `
+            <div class="indicator-item">
+              <span class="code-badge">${ind.code}</span>
+              <span>${ind.text}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+      if (prevBtn) prevBtn.disabled = (lesson.id === 1);
+      if (nextBtn) nextBtn.disabled = (lesson.id === 8);
+      if (pagerInd) pagerInd.textContent = `Bài ${lesson.id} / 8`;
+
+      renderTheoryPanel(lesson);
+      renderGamesPanel(lesson);
+      switchModeTab(appState.currentTab);
+    }
+
+    function toggleTheoryComplete(lessonId) {
+      const idx = appState.completedTheory.indexOf(lessonId);
+      if (idx === -1) {
+        appState.completedTheory.push(lessonId);
+      } else {
+        appState.completedTheory.splice(idx, 1);
+      }
+      renderLessonTabs();
+      renderTheoryPanel(getLessonById(lessonId));
+      renderOverviewMatrix();
+      updateStatsUI();
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderTheoryPanel(lesson) {
+      const panel = document.getElementById(`panel-theory`);
+      if (!panel) return;
+
+      const isDone = appState.completedTheory.indexOf(lesson.id) !== -1;
+
+      const cardsHtml = lesson.theoryCards.map(function (card) {
+        const itemsHtml = card.items.map(function (it) { return `<li>${it}</li>`; }).join(``);
+        return `
+          <article class="theory-card ${card.accent ? `accent-yellow` : ``}">
+            <h3>
+              <i data-lucide="${card.accent ? `sparkles` : `layers`}" aria-hidden="true" width="18" height="18"></i>
+              <span>${card.title}</span>
+            </h3>
+            <ul>${itemsHtml}</ul>
+          </article>
+        `;
+      }).join(``);
+
+      const thHtml = lesson.comparisonTable.headers.map(function (h) { return `<th>${h}</th>`; }).join(``);
+      const rowsHtml = lesson.comparisonTable.rows.map(function (r) {
+        return `<tr>${r.map(function (cell) { return `<td>${cell}</td>`; }).join(``)}</tr>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="theory-callout">
+          <div class="theory-callout-icon">
+            <i data-lucide="lightbulb" aria-hidden="true" width="20" height="20"></i>
+          </div>
+          <div>
+            <h3>Ý chính cốt lõi cần ghi nhớ</h3>
+            <p>${lesson.callout}</p>
+          </div>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-caption">
+            <span>SƠ ĐỒ HỆ THỐNG HÓA: ${lesson.diagramTitle.toUpperCase()}</span>
+            <span>${lesson.code}</span>
+          </div>
+          <div class="diagram-svg-wrap">${lesson.diagramSvg}</div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="theory-grid">${cardsHtml}</div>
+        </div>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead><tr>${thHtml}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="theory-footer-bar">
+          <button type="button" class="btn ${isDone ? `btn-yellow` : `btn-white`}" onclick="toggleTheoryComplete(${lesson.id})">
+            <i data-lucide="${isDone ? `check-circle-2` : `circle`}" aria-hidden="true" width="18" height="18"></i>
+            <span>${isDone ? `Đã nắm vững lí thuyết bài này` : `Đánh dấu đã ôn xong lí thuyết`}</span>
+          </button>
+          <button type="button" class="btn btn-blue" onclick="switchModeTab('games')">
+            <span>Chuyển sang Trò chơi ôn tập</span>
+            <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function selectGameInLesson(lessonId, gameIdx) {
+      appState.activeGameIndex[lessonId] = gameIdx;
+      renderGamesPanel(getLessonById(lessonId));
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function initRuntimeGame(game) {
+      if (runtimeGames[game.id]) return runtimeGames[game.id];
+      const state = {
+        index: 0,
+        score: 0,
+        answered: false,
+        lastCorrect: false,
+        lastUserChoice: null,
+        finished: false,
+        // For sequence
+        seqOrder: game.steps ? shuffleDeterministic(game.steps.map(function (_, i) { return i; }), game.id) : [],
+        seqChecked: false,
+        // For inspector
+        flaggedIds: []
+      };
+      runtimeGames[game.id] = state;
+      return state;
+    }
+
+    function shuffleDeterministic(arr, seedStr) {
+      const copy = arr.slice();
+      // Simple deterministic swap so items aren't already in solved order
+      if (copy.length === 4) {
+        return [copy[2], copy[0], copy[3], copy[1]];
+      }
+      return copy.reverse();
+    }
+
+    function resetRuntimeGame(lessonId, gameId) {
+      delete runtimeGames[gameId];
+      if (gameId === `l5_g1`) {
+        appState.l5Selections = { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false };
+      }
+      renderGamesPanel(getLessonById(lessonId));
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function recordGameCompletion(gameId, earnedScore) {
+      const prev = typeof appState.gameScores[gameId] === `number` ? appState.gameScores[gameId] : 0;
+      appState.gameScores[gameId] = Math.max(prev, earnedScore);
+      renderLessonTabs();
+      renderOverviewMatrix();
+      updateStatsUI();
+      saveState();
+    }
+
+    function bumpStreak(isCorrect) {
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) {
+          appState.bestStreak = appState.streak;
+        }
+      } else {
+        appState.streak = 0;
+      }
+      updateStatsUI();
+    }
+
+    function renderGamesPanel(lesson) {
+      const panel = document.getElementById(`panel-games`);
+      if (!panel) return;
+
+      const activeIdx = typeof appState.activeGameIndex[lesson.id] === `number`
+        ? appState.activeGameIndex[lesson.id]
+        : 0;
+      const game = lesson.games[activeIdx] || lesson.games[0];
+      const rt = initRuntimeGame(game);
+
+      const switcherHtml = lesson.games.map(function (g, idx) {
+        const best = appState.gameScores[g.id];
+        const badge = typeof best === `number` ? `(${best} đ)` : `(Chưa hoàn thành)`;
+        return `
+          <button type="button" class="game-select-btn" aria-selected="${idx === activeIdx ? `true` : `false`}" onclick="selectGameInLesson(${lesson.id}, ${idx})">
+            <i data-lucide="${idx === 0 ? `target` : `puzzle`}" aria-hidden="true" width="17" height="17"></i>
+            <span>${g.title}</span>
+            <span class="code-badge">${badge}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let arenaBodyHtml = ``;
+      if (game.type === `classifier`) {
+        arenaBodyHtml = renderClassifierBody(lesson, game, rt);
+      } else if (game.type === `quiz`) {
+        arenaBodyHtml = renderQuizBody(lesson, game, rt);
+      } else if (game.type === `sequence`) {
+        arenaBodyHtml = renderSequenceBody(lesson, game, rt);
+      } else if (game.type === `promptBuilder`) {
+        arenaBodyHtml = renderPromptBuilderBody(lesson, game);
+      } else if (game.type === `inspector`) {
+        arenaBodyHtml = renderInspectorBody(lesson, game, rt);
+      }
+
+      panel.innerHTML = `
+        <div class="games-switcher" role="tablist" aria-label="Chọn trò chơi trong bài">
+          ${switcherHtml}
+        </div>
+        <div class="game-arena-card">
+          ${arenaBodyHtml}
+        </div>
+      `;
+    }
+
+    /* 1. Classifier Game Renderer & Handlers */
+    function renderClassifierBody(lesson, game, rt) {
+      const total = game.items.length;
+      if (rt.finished) {
+        const maxPts = total * 20;
+        return `
+          <div class="game-header">
+            <div>
+              <h3>${game.title}</h3>
+              <p>Bạn đã hoàn thành toàn bộ ${total} thẻ phân loại!</p>
+            </div>
+            <span class="code-badge">ĐIỂM: ${rt.score} / ${maxPts}</span>
+          </div>
+          <div class="theory-callout">
+            <div class="theory-callout-icon"><i data-lucide="award" aria-hidden="true" width="20" height="20"></i></div>
+            <div>
+              <h3>Tổng kết thử thách</h3>
+              <p>Bạn đạt <strong>${rt.score}/${maxPts} điểm</strong>. Điểm cao nhất đã được ghi nhận vào bảng tiến độ của ${lesson.code}.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-yellow" onclick="resetRuntimeGame(${lesson.id}, '${game.id}')">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+              <span>Chơi lại trò chơi này</span>
+            </button>
+            <button type="button" class="btn btn-blue" onclick="selectGameInLesson(${lesson.id}, 1)">
+              <span>Chuyển sang Trò chơi 2 →</span>
+            </button>
+          </div>
+        `;
+      }
+
+      const item = game.items[rt.index];
+      const pct = Math.round(((rt.index + (rt.answered ? 1 : 0)) / total) * 100);
+      const catsHtml = game.categories.map(function (cat, idx) {
+        let cls = ``;
+        if (rt.answered) {
+          if (cat.id === item.answer) cls = `selected-correct`;
+          else if (cat.id === rt.lastUserChoice) cls = `selected-wrong`;
+        }
+        return `
+          <button
+            type="button"
+            class="option-btn ${cls}"
+            ${rt.answered ? `disabled` : ``}
+            onclick="submitClassifier(${lesson.id}, '${game.id}', '${cat.id}')"
+          >
+            <span class="option-key">${idx + 1}</span>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const fbHtml = rt.answered ? `
+        <div class="feedback-box ${rt.lastCorrect ? `ok` : `bad`}">
+          <strong>${rt.lastCorrect ? `✓ Chính xác! (+20 điểm)` : `✗ Chưa chính xác`}</strong>
+          <p>${item.explain}</p>
+          <div style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-blue" onclick="nextClassifierItem(${lesson.id}, '${game.id}')">
+              <span>${rt.index + 1 < total ? `Thẻ tiếp theo →` : `Xem tổng kết điểm`}</span>
+            </button>
+          </div>
+        </div>
+      ` : ``;
+
+      return `
+        <div class="game-header">
+          <div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <span class="code-badge">ĐIỂM HIỆN TẠI: ${rt.score}</span>
+        </div>
+        <div class="game-progress-row">
+          <span style="font-family: var(--font-label); font-weight: 700;">Thẻ ${rt.index + 1} / ${total}</span>
+          <div class="progress-track"><div class="progress-fill" style="width: ${pct}%"></div></div>
+        </div>
+        <div class="prompt-card">
+          <span class="prompt-badge">TÌNH HUỐNG PHÂN LOẠI #${rt.index + 1}</span>
+          <p class="prompt-text">${item.prompt}</p>
+          <div class="options-grid">${catsHtml}</div>
+          ${fbHtml}
+        </div>
+      `;
+    }
+
+    function submitClassifier(lessonId, gameId, chosenId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      if (rt.answered) return;
+      const item = game.items[rt.index];
+      rt.answered = true;
+      rt.lastUserChoice = chosenId;
+      rt.lastCorrect = (chosenId === item.answer);
+      if (rt.lastCorrect) rt.score += 20;
+      bumpStreak(rt.lastCorrect);
+      if (rt.index + 1 === game.items.length) {
+        recordGameCompletion(game.id, rt.score);
+      }
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function nextClassifierItem(lessonId, gameId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      if (rt.index + 1 < game.items.length) {
+        rt.index += 1;
+        rt.answered = false;
+        rt.lastUserChoice = null;
+      } else {
+        rt.finished = true;
+        recordGameCompletion(game.id, rt.score);
+      }
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    /* 2. Quiz Game Renderer & Handlers */
+    function renderQuizBody(lesson, game, rt) {
+      const total = game.questions.length;
+      if (rt.finished) {
+        const maxPts = total * 25;
+        return `
+          <div class="game-header">
+            <div>
+              <h3>${game.title}</h3>
+              <p>Bạn đã hoàn thành ${total} câu hỏi tình huống!</p>
+            </div>
+            <span class="code-badge">ĐIỂM: ${rt.score} / ${maxPts}</span>
+          </div>
+          <div class="theory-callout">
+            <div class="theory-callout-icon"><i data-lucide="trophy" aria-hidden="true" width="20" height="20"></i></div>
+            <div>
+              <h3>Hoàn thành thử thách!</h3>
+              <p>Kết quả lượt chơi: <strong>${rt.score}/${maxPts} điểm</strong>. Tiếp tục khám phá bài học tiếp theo hoặc luyện lại để đạt điểm tuyệt đối.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-yellow" onclick="resetRuntimeGame(${lesson.id}, '${game.id}')">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+              <span>Chơi lại</span>
+            </button>
+            ${lesson.id < 8 ? `<button type="button" class="btn btn-blue" onclick="selectLesson(${lesson.id + 1}, true)"><span>Sang Bài ${lesson.id + 1} →</span></button>` : ``}
+          </div>
+        `;
+      }
+
+      const qObj = game.questions[rt.index];
+      const pct = Math.round(((rt.index + (rt.answered ? 1 : 0)) / total) * 100);
+      const keys = [`A`, `B`, `C`, `D`];
+      const optsHtml = qObj.options.map(function (opt, idx) {
+        let cls = ``;
+        if (rt.answered) {
+          if (idx === qObj.correct) cls = `selected-correct`;
+          else if (idx === rt.lastUserChoice) cls = `selected-wrong`;
+        }
+        return `
+          <button
+            type="button"
+            class="option-btn ${cls}"
+            ${rt.answered ? `disabled` : ``}
+            onclick="submitQuiz(${lesson.id}, '${game.id}', ${idx})"
+          >
+            <span class="option-key">${keys[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const codeHtml = qObj.code ? `<pre class="code-snippet"><code>${escapeHtml(qObj.code)}</code></pre>` : ``;
+      const fbHtml = rt.answered ? `
+        <div class="feedback-box ${rt.lastCorrect ? `ok` : `bad`}">
+          <strong>${rt.lastCorrect ? `✓ Xuất sắc! (+25 điểm)` : `✗ Chưa đúng — Đáp án đúng là ${keys[qObj.correct]}`}</strong>
+          <p>${qObj.explain}</p>
+          <div style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-blue" onclick="nextQuizItem(${lesson.id}, '${game.id}')">
+              <span>${rt.index + 1 < total ? `Câu tiếp theo →` : `Xem kết quả`}</span>
+            </button>
+          </div>
+        </div>
+      ` : ``;
+
+      return `
+        <div class="game-header">
+          <div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <span class="code-badge">ĐIỂM HIỆN TẠI: ${rt.score}</span>
+        </div>
+        <div class="game-progress-row">
+          <span style="font-family: var(--font-label); font-weight: 700;">Câu ${rt.index + 1} / ${total}</span>
+          <div class="progress-track"><div class="progress-fill" style="width: ${pct}%"></div></div>
+        </div>
+        <div class="prompt-card">
+          <span class="prompt-badge">CÂU HỎI #${rt.index + 1}</span>
+          <p class="prompt-text">${qObj.q}</p>
+          ${codeHtml}
+          <div class="options-grid">${optsHtml}</div>
+          ${fbHtml}
+        </div>
+      `;
+    }
+
+    function submitQuiz(lessonId, gameId, optionIdx) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      if (rt.answered) return;
+      const qObj = game.questions[rt.index];
+      rt.answered = true;
+      rt.lastUserChoice = optionIdx;
+      rt.lastCorrect = (optionIdx === qObj.correct);
+      if (rt.lastCorrect) rt.score += 25;
+      bumpStreak(rt.lastCorrect);
+      if (rt.index + 1 === game.questions.length) {
+        recordGameCompletion(game.id, rt.score);
+      }
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function nextQuizItem(lessonId, gameId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      if (rt.index + 1 < game.questions.length) {
+        rt.index += 1;
+        rt.answered = false;
+        rt.lastUserChoice = null;
+      } else {
+        rt.finished = true;
+        recordGameCompletion(game.id, rt.score);
+      }
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    /* 3. Sequence Game Renderer & Handlers */
+    function renderSequenceBody(lesson, game, rt) {
+      const total = game.steps.length;
+      const slotsHtml = rt.seqOrder.map(function (stepIdx, pos) {
+        const isCorrectPos = rt.seqChecked && stepIdx === pos;
+        const borderStyle = rt.seqChecked
+          ? (isCorrectPos ? `background-color: var(--positive-bg);` : `background-color: var(--error-bg);`)
+          : ``;
+        return `
+          <div class="seq-item" style="${borderStyle}">
+            <div class="seq-item-left">
+              <span class="seq-num">${pos + 1}</span>
+              <span>${game.steps[stepIdx]}</span>
+            </div>
+            <div class="seq-controls">
+              <button type="button" class="icon-mini-btn" aria-label="Đưa lên" ${pos === 0 ? `disabled` : ``} onclick="moveSeqItem(${lesson.id}, '${game.id}', ${pos}, -1)">↑</button>
+              <button type="button" class="icon-mini-btn" aria-label="Đưa xuống" ${pos === total - 1 ? `disabled` : ``} onclick="moveSeqItem(${lesson.id}, '${game.id}', ${pos}, 1)">↓</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      let statusHtml = ``;
+      if (rt.seqChecked) {
+        const exactCount = rt.seqOrder.filter(function (v, i) { return v === i; }).length;
+        const allRight = exactCount === total;
+        statusHtml = `
+          <div class="feedback-box ${allRight ? `ok` : `bad`}">
+            <strong>${allRight ? `✓ Hoàn hảo! Bạn đã xếp đúng thứ tự 4/4 bước (+100 điểm).` : `✗ Đúng ${exactCount}/${total} vị trí. Hãy dùng nút ↑ ↓ để sắp lại cho chuẩn logic!`}</strong>
+            <p>${allRight ? `Trình tự chuẩn giúp hệ thống vận hành chính xác, minh bạch và tránh sai sót.` : `Mẹo: Ô màu xanh là đã đứng đúng vị trí, ô màu đỏ cần đổi chỗ.`}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="game-header">
+          <div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <span class="code-badge">ĐIỂM: ${rt.score} / 100</span>
+        </div>
+        <div class="sequence-slots">${slotsHtml}</div>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-yellow" onclick="checkSequence(${lesson.id}, '${game.id}')">
+            <i data-lucide="check" aria-hidden="true" width="17" height="17"></i>
+            <span>Kiểm tra thứ tự</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="resetRuntimeGame(${lesson.id}, '${game.id}')">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+            <span>Xáo trộn lại</span>
+          </button>
+        </div>
+        ${statusHtml}
+      `;
+    }
+
+    function moveSeqItem(lessonId, gameId, pos, dir) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      const target = pos + dir;
+      if (target < 0 || target >= rt.seqOrder.length) return;
+      const tmp = rt.seqOrder[pos];
+      rt.seqOrder[pos] = rt.seqOrder[target];
+      rt.seqOrder[target] = tmp;
+      rt.seqChecked = false;
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function checkSequence(lessonId, gameId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      rt.seqChecked = true;
+      const exactCount = rt.seqOrder.filter(function (v, i) { return v === i; }).length;
+      const allRight = exactCount === game.steps.length;
+      rt.score = exactCount * 25;
+      bumpStreak(allRight);
+      if (allRight) {
+        recordGameCompletion(game.id, 100);
+      }
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    /* 4. Prompt Builder Game (Lesson 5 Game 1) */
+    function renderPromptBuilderBody(lesson, game) {
+      const sel = appState.l5Selections;
+      const rObj = L5_BUILDER_DATA.roles.find(function (x) { return x.id === sel.role; }) || L5_BUILDER_DATA.roles[0];
+      const cObj = L5_BUILDER_DATA.contexts.find(function (x) { return x.id === sel.context; }) || L5_BUILDER_DATA.contexts[0];
+      const kObj = L5_BUILDER_DATA.constraints.find(function (x) { return x.id === sel.constraint; }) || L5_BUILDER_DATA.constraints[0];
+      const oObj = L5_BUILDER_DATA.outputs.find(function (x) { return x.id === sel.output; }) || L5_BUILDER_DATA.outputs[0];
+
+      const totalPts = (rObj.score === 25 ? 25 : 0) + (cObj.score === 25 ? 25 : 0) + (kObj.score === 25 ? 25 : 0) + (oObj.score === 25 ? 25 : 0);
+      const assembledPrompt = `${rObj.text} ${cObj.text} ${kObj.text} ${oObj.text}`;
+
+      let simHtml = ``;
+      if (sel.tested) {
+        if (totalPts === 100) {
+          simHtml = `
+            <div class="simulated-output">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
+                <strong style="color: var(--positive);">✓ MÔ PHỎNG ĐẦU RA LLM (ĐẠT CHUẨN 100/100 ĐIỂM)</strong>
+                <span class="code-badge">Định dạng: Bảng + JSON</span>
+              </div>
+              <div class="comparison-table-wrap" style="margin-bottom: var(--space-sm);">
+                <table class="comparison-table">
+                  <thead><tr><th>Tiêu chí</th><th>Nổi bọt (Bubble Sort)</th><th>Chọn (Selection Sort)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ý tưởng chính</td><td>Đổi chỗ cặp kề nhau sai thứ tự</td><td>Tìm phần tử nhỏ nhất đưa lên đầu</td></tr>
+                    <tr><td>Độ phức tạp</td><td>O(n²) trung bình &amp; xấu nhất</td><td>O(n²) mọi trường hợp</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <pre class="code-snippet" style="margin-bottom:0;"><code>{\n  "bubble_sort": { "idea": "Adjacent swaps", "complexity": "O(n^2)" },\n  "selection_sort": { "idea": "Select min element", "complexity": "O(n^2)" }\n}</code></pre>
+            </div>
+          `;
+        } else {
+          simHtml = `
+            <div class="simulated-output">
+              <strong style="color: var(--warning);">⚠ MÔ PHỎNG ĐẦU RA LLM CHƯA TỐI ƯU (${totalPts}/100 ĐIỂM)</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">"Chào bạn! Sắp xếp là một chủ đề rất rộng trong tin học từ xưa đến nay… (Đầu ra đang bị dài dòng, thiếu cấu trúc Bảng/JSON hoặc chưa đúng đối tượng lớp 11. Hãy chọn lại các tầng R–C–C–O chuẩn rồi thử lại!)"</p>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="game-header">
+          <div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <span class="code-badge">ĐIỂM HIỆN TẠI: ${sel.tested ? totalPts : 0} / 100</span>
+        </div>
+
+        <div class="rcco-grid">
+          <div class="rcco-field">
+            <label class="rcco-label" for="sel-role">1. ROLE (Vai trò)</label>
+            <select id="sel-role" class="styled-select" onchange="updateL5Select('role', this.value)">
+              ${L5_BUILDER_DATA.roles.map(function (it) {
+                return `<option value="${it.id}" ${sel.role === it.id ? `selected` : ``}>${it.text}</option>`;
+              }).join(``)}
+            </select>
+          </div>
+          <div class="rcco-field">
+            <label class="rcco-label" for="sel-context">2. CONTEXT (Ngữ cảnh)</label>
+            <select id="sel-context" class="styled-select" onchange="updateL5Select('context', this.value)">
+              ${L5_BUILDER_DATA.contexts.map(function (it) {
+                return `<option value="${it.id}" ${sel.context === it.id ? `selected` : ``}>${it.text}</option>`;
+              }).join(``)}
+            </select>
+          </div>
+          <div class="rcco-field">
+            <label class="rcco-label" for="sel-constraint">3. CONSTRAINT (Ràng buộc)</label>
+            <select id="sel-constraint" class="styled-select" onchange="updateL5Select('constraint', this.value)">
+              ${L5_BUILDER_DATA.constraints.map(function (it) {
+                return `<option value="${it.id}" ${sel.constraint === it.id ? `selected` : ``}>${it.text}</option>`;
+              }).join(``)}
+            </select>
+          </div>
+          <div class="rcco-field">
+            <label class="rcco-label" for="sel-output">4. OUTPUT (Định dạng đầu ra)</label>
+            <select id="sel-output" class="styled-select" onchange="updateL5Select('output', this.value)">
+              ${L5_BUILDER_DATA.outputs.map(function (it) {
+                return `<option value="${it.id}" ${sel.output === it.id ? `selected` : ``}>${it.text}</option>`;
+              }).join(``)}
+            </select>
+          </div>
+        </div>
+
+        <div class="prompt-card" style="margin-bottom: var(--space-md);">
+          <span class="prompt-badge">CÂU LỆNH PROMPT ĐÃ LẮP RÁP</span>
+          <p style="margin:0; font-family: var(--font-label); font-size: 0.9rem;">${assembledPrompt}</p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-yellow" onclick="runL5Simulation()">
+            <i data-lucide="play" aria-hidden="true" width="17" height="17"></i>
+            <span>Chạy mô phỏng Prompt</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="resetRuntimeGame(5, 'l5_g1')">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+            <span>Đặt lại</span>
+          </button>
+        </div>
+        ${simHtml}
+      `;
+    }
+
+    function updateL5Select(key, val) {
+      appState.l5Selections[key] = val;
+      appState.l5Selections.tested = false;
+      renderGamesPanel(getLessonById(5));
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function runL5Simulation() {
+      const sel = appState.l5Selections;
+      sel.tested = true;
+      const pts = (sel.role === `good` ? 25 : 0) + (sel.context === `good` ? 25 : 0) + (sel.constraint === `good` ? 25 : 0) + (sel.output === `good` ? 25 : 0);
+      bumpStreak(pts === 100);
+      if (pts === 100) {
+        recordGameCompletion(`l5_g1`, 100);
+      }
+      renderGamesPanel(getLessonById(5));
+      saveState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    /* 5. Inspector Game (Lesson 6 Game 1) */
+    function renderInspectorBody(lesson, game, rt) {
+      const segsHtml = game.segments.map(function (seg) {
+        const flagged = rt.flaggedIds.indexOf(seg.id) !== -1;
+        let extraStyle = ``;
+        if (rt.answered) {
+          if (seg.isBug) extraStyle = `border-color: var(--positive); background-color: var(--positive-bg);`;
+          else if (flagged && !seg.isBug) extraStyle = `border-color: var(--error); background-color: var(--error-bg);`;
+        }
+        return `
+          <button type="button" class="segment-btn ${flagged ? `is-flagged` : ``}" style="${extraStyle}" ${rt.answered ? `disabled` : ``} onclick="toggleInspectFlag(${lesson.id}, '${game.id}', '${seg.id}')">
+            <span>${seg.text}</span>
+            <span class="code-badge">${flagged ? `Đã đánh dấu lỗi` : `Chọn lỗi`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let fbHtml = ``;
+      if (rt.answered) {
+        fbHtml = `
+          <div class="feedback-box ${rt.lastCorrect ? `ok` : `bad`}">
+            <strong>${rt.lastCorrect ? `✓ Biên tập chuẩn xác! (+100 điểm)` : `✗ Điểm lượt này: ${rt.score}/100`}</strong>
+            <p>${game.explain}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="game-header">
+          <div>
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+          </div>
+          <span class="code-badge">ĐIỂM: ${rt.score} / 100</span>
+        </div>
+        <div class="segment-list">${segsHtml}</div>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-yellow" ${rt.answered || rt.flaggedIds.length === 0 ? `disabled` : ``} onclick="checkInspector(${lesson.id}, '${game.id}')">
+            <i data-lucide="search-check" aria-hidden="true" width="17" height="17"></i>
+            <span>Kiểm tra bản biên tập</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="resetRuntimeGame(${lesson.id}, '${game.id}')">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+            <span>Làm lại</span>
+          </button>
+        </div>
+        ${fbHtml}
+      `;
+    }
+
+    function toggleInspectFlag(lessonId, gameId, segId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      if (rt.answered) return;
+      const idx = rt.flaggedIds.indexOf(segId);
+      if (idx === -1) rt.flaggedIds.push(segId);
+      else rt.flaggedIds.splice(idx, 1);
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function checkInspector(lessonId, gameId) {
+      const lesson = getLessonById(lessonId);
+      const game = lesson.games.find(function (g) { return g.id === gameId; });
+      if (!game) return;
+      const rt = initRuntimeGame(game);
+      rt.answered = true;
+      const bugIds = game.segments.filter(function (s) { return s.isBug; }).map(function (s) { return s.id; });
+      const hits = rt.flaggedIds.filter(function (id) { return bugIds.indexOf(id) !== -1; }).length;
+      const falseAlarms = rt.flaggedIds.filter(function (id) { return bugIds.indexOf(id) === -1; }).length;
+      const rawScore = Math.max(0, hits * 50 - falseAlarms * 25);
+      rt.score = rawScore;
+      rt.lastCorrect = (hits === bugIds.length && falseAlarms === 0);
+      bumpStreak(rt.lastCorrect);
+      recordGameCompletion(game.id, rawScore);
+      renderGamesPanel(lesson);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    /* Overview Matrix Filter & Search */
+    function setStrandFilter(strand) {
+      appState.strandFilter = strand;
+      const btns = document.querySelectorAll(`.filter-pill-btn`);
+      btns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-strand`) === strand ? `true` : `false`);
+      });
+      renderOverviewMatrix();
+      saveState();
+    }
+
+    function renderOverviewMatrix() {
+      const tbody = document.getElementById(`overview-matrix-body`);
+      const searchEl = document.getElementById(`matrix-search-input`);
+      if (!tbody) return;
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filtered = LESSONS.filter(function (l) {
+        if (appState.strandFilter !== `all` && l.strand !== appState.strandFilter) return false;
+        if (!query) return true;
+        const haystack = [
+          l.title,
+          l.callout,
+          l.objectives.join(` `),
+          l.indicators.map(function (x) { return x.code + ` ` + x.text; }).join(` `)
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">Không tìm thấy bài học phù hợp với từ khóa "${escapeHtml(query)}". Hãy xóa bộ lọc để xem lại cả 8 bài.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (l) {
+        const theoryDone = appState.completedTheory.indexOf(l.id) !== -1;
+        const gPts = getLessonGameScore(l.id);
+        const strandCls = l.strand === `A` ? `strand-a` : (l.strand === `B` ? `strand-b` : `strand-c`);
+        const inds = l.indicators.map(function (x) { return `<span class="code-badge">${x.code}</span>`; }).join(` `);
+        return `
+          <tr>
+            <td><button type="button" class="matrix-row-btn" onclick="selectLesson(${l.id}, true)">${l.title}</button></td>
+            <td><span class="strand-pill ${strandCls}">Mạch ${l.strand}</span></td>
+            <td>${l.objectives[0]}</td>
+            <td><div style="display:flex; gap:4px; flex-wrap:wrap;">${inds}</div></td>
+            <td>Lí thuyết: <strong>${theoryDone ? `Đã ôn` : `Chưa`}</strong> · Trò chơi: <strong>${gPts} đ</strong></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.className = `btn btn-danger`;
+        btn.innerHTML = `<span>Bấm lần nữa để xác nhận xóa tiến độ</span>`;
+        const msg = document.getElementById(`hero-status-msg`);
+        if (msg) msg.textContent = `Cảnh báo: Thao tác này sẽ đặt lại toàn bộ điểm trò chơi và dấu tích ôn tập.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.className = `btn btn-white`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i><span>Đặt lại tiến độ</span>`;
+
+      appState.completedTheory = [];
+      appState.gameScores = {};
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.l5Selections = { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false };
+      Object.keys(runtimeGames).forEach(function (k) { delete runtimeGames[k]; });
+
+      renderLessonTabs();
+      renderActiveLesson();
+      renderOverviewMatrix();
+      updateStatsUI();
+      saveState();
+      const msg = document.getElementById(`hero-status-msg`);
+      if (msg) msg.textContent = `Đã đặt lại tiến độ ôn tập về trạng thái ban đầu.`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function exportStudyReport() {
+      const stats = computeStats();
+      const lines = [
+        `PHIẾU TỔNG KẾT ÔN TẬP TRÍ TUỆ NHÂN TẠO LỚP 11 (BÀI 1 - BÀI 8)`,
+        `=============================================================`,
+        `Số bài đã xác nhận lí thuyết: ${stats.theoryDone} / 8`,
+        `Số trò chơi đã hoàn thành: ${stats.gamesDone} / 16`,
+        `Tổng điểm tích lũy: ${stats.totalScore}`,
+        `Chuỗi trả lời đúng cao nhất: ${appState.bestStreak}`,
+        ``,
+        `CHI TIẾT TỪNG BÀI HỌC:`
+      ];
+      LESSONS.forEach(function (l) {
+        const lt = appState.completedTheory.indexOf(l.id) !== -1 ? `Đã ôn` : `Chưa ôn`;
+        const pts = getLessonGameScore(l.id);
+        lines.push(`- ${l.title}: Lí thuyết [${lt}] | Điểm trò chơi [${pts} đ]`);
+      });
+      const content = lines.join(`\n`);
+      const msg = document.getElementById(`hero-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `phieu-on-tap-ai-lop-11.txt`
+        });
+        if (msg) msg.textContent = `Đã xuất tệp tổng kết phieu-on-tap-ai-lop-11.txt.`;
+      } else {
+        if (msg) msg.textContent = `Tổng kết hiện tại: ${stats.theoryDone}/8 bài lí thuyết, ${stats.totalScore} điểm.`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            restoreState(saved);
+          }
+        }
+      } catch (e) {
+        // Ignore if running outside host
+      }
+
+      setStrandFilter(appState.strandFilter || `all`);
+      renderLessonTabs();
+      renderActiveLesson();
+      renderOverviewMatrix();
+      updateStatsUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
