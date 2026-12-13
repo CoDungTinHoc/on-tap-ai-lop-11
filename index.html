@@ -1143,11 +1143,184 @@
       gap: var(--space-md);
     }
 
+    /* Student Info & Submission Panels */
+    .student-panel,
+    .submission-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+    .student-form-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .text-input.input-error {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+    .student-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.92rem;
+    }
+    .overall-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .overall-progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .status-badge-done,
+    .status-badge-progress,
+    .status-badge-todo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-badge-done {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-badge-progress {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-badge-todo {
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .inline-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 4px 10px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inline-check-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .inline-check-btn.is-checked {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .confirm-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .confirm-box.is-checked {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .confirm-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .submission-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .submission-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .submission-actions a.btn {
+      text-decoration: none;
+    }
+    .drive-steps-box {
+      background-color: var(--background);
+      border: var(--border-medium);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .drive-steps-box ol {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+    }
+    .drive-steps-box li + li {
+      margin-top: 4px;
+    }
+    .submission-feedback {
+      min-height: 1.4em;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--primary);
+    }
+    .submission-feedback.is-error {
+      color: var(--error);
+    }
+    .submission-feedback.is-ok {
+      color: var(--positive);
+    }
+
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; }
       .lesson-tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lesson-banner { grid-template-columns: 1fr; }
       .rcco-grid { grid-template-columns: 1fr; }
+      .student-form-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -1189,6 +1362,10 @@
             <i data-lucide="gamepad-2" aria-hidden="true" width="18" height="18"></i>
             <span>Vào trò chơi ôn tập ngay</span>
           </button>
+          <button type="button" class="btn btn-white" onclick="scrollToSubmission()">
+            <i data-lucide="send" aria-hidden="true" width="18" height="18"></i>
+            <span>Nộp bài về giáo viên</span>
+          </button>
           <button type="button" class="btn btn-white" onclick="exportStudyReport()">
             <i data-lucide="download" aria-hidden="true" width="18" height="18"></i>
             <span>Xuất phiếu tổng kết (.txt)</span>
@@ -1227,6 +1404,51 @@
   </header>
 
   <main class="page-grid">
+    <!-- 0. Thông tin học sinh & tiến độ tổng thể -->
+    <section id="student-info-section" aria-labelledby="student-info-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="student-info-heading">Thông tin học sinh</h2>
+          <p class="section-sub">Nhập đầy đủ Họ tên, Lớp, Số hiệu để lưu tự động trên thiết bị và đính kèm khi nộp kết quả hoàn thiện bài về giáo viên.</p>
+        </div>
+      </div>
+
+      <div class="student-panel">
+        <div class="student-form-grid">
+          <div class="input-group">
+            <label for="student-name-input">Họ và tên học sinh *</label>
+            <input type="text" id="student-name-input" class="text-input" autocomplete="name" required placeholder="Ví dụ: Nguyễn Minh Anh" oninput="updateStudentField('name', this.value)">
+          </div>
+          <div class="input-group">
+            <label for="student-class-input">Lớp *</label>
+            <input type="text" id="student-class-input" class="text-input" required placeholder="Ví dụ: 11A1" oninput="updateStudentField('className', this.value)">
+          </div>
+          <div class="input-group">
+            <label for="student-code-input">Số hiệu / STT *</label>
+            <input type="text" id="student-code-input" class="text-input" required placeholder="Ví dụ: 15 hoặc HS1101" oninput="updateStudentField('code', this.value)">
+          </div>
+        </div>
+
+        <div class="student-status-bar">
+          <span id="student-info-status" aria-live="polite">Vui lòng nhập đầy đủ Họ tên, Lớp và Số hiệu để định danh phiếu nộp bài.</span>
+          <button type="button" class="btn btn-white" onclick="scrollToSubmission()">
+            <i data-lucide="clipboard-check" aria-hidden="true" width="17" height="17"></i>
+            <span>Xem bảng hoàn thiện &amp; Nộp bài ↓</span>
+          </button>
+        </div>
+
+        <div class="overall-progress-wrap">
+          <div class="overall-progress-head">
+            <span>TIẾN ĐỘ HOÀN THIỆN TOÀN KHÓA (8 BÀI LÍ THUYẾT + 16 TRÒ CHƠI)</span>
+            <span id="overall-progress-label">0 / 24 mục (0/8 bài hoàn thiện)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. Thanh chọn 8 bài học -->
     <section aria-labelledby="nav-lessons-heading">
       <div class="section-head">
@@ -1335,6 +1557,70 @@
             </thead>
             <tbody id="overview-matrix-body"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Đánh dấu hoàn thiện bài & Nộp kết quả về giáo viên -->
+    <section id="submission-section" aria-labelledby="submission-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="submission-heading">Đánh dấu hoàn thiện bài &amp; Gửi kết quả về giáo viên</h2>
+          <p class="section-sub">Rà soát và đánh dấu hoàn thiện từng bài học (Lí thuyết + 2 Trò chơi), sau đó xuất Phiếu xác nhận hoàn thành và gửi vào thư mục Google Drive của cô.</p>
+        </div>
+      </div>
+
+      <div class="submission-panel">
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Bài học</th>
+                <th>Đánh dấu Lí thuyết</th>
+                <th>Trò chơi 1</th>
+                <th>Trò chơi 2</th>
+                <th>Trạng thái hoàn thiện</th>
+              </tr>
+            </thead>
+            <tbody id="completion-checklist-body"></tbody>
+          </table>
+        </div>
+
+        <label class="confirm-box" id="student-confirm-box" for="student-confirm-checkbox">
+          <input type="checkbox" id="student-confirm-checkbox" onchange="toggleStudentConfirmed(this.checked)">
+          <span>Em xác nhận đã tự ôn tập, kiểm tra đúng Họ tên, Lớp, Số hiệu và sẵn sàng gửi kết quả hoàn thiện bài về giáo viên.</span>
+        </label>
+
+        <div class="submission-summary-bar" id="submission-preview-meta"></div>
+
+        <div class="submission-actions">
+          <button type="button" class="btn btn-yellow" onclick="submitToTeacherDrive()">
+            <i data-lucide="send" aria-hidden="true" width="18" height="18"></i>
+            <span>Tải Phiếu hoàn thành (.png) &amp; Mở Google Drive nộp bài</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="exportStudyReport()">
+            <i data-lucide="file-text" aria-hidden="true" width="18" height="18"></i>
+            <span>Tải Báo cáo văn bản (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-white" onclick="copySubmissionSummary()">
+            <i data-lucide="copy" aria-hidden="true" width="18" height="18"></i>
+            <span>Sao chép tóm tắt kết quả</span>
+          </button>
+          <a class="btn btn-blue" href="https://drive.google.com/drive/folders/1DZ8ejRjoFqBpe_pCHPTf6Mu0mJituJEo?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="folder-up" aria-hidden="true" width="18" height="18"></i>
+            <span>Mở thư mục Google Drive giáo viên</span>
+          </a>
+        </div>
+
+        <p class="submission-feedback" id="submission-status-msg" aria-live="polite"></p>
+
+        <div class="drive-steps-box">
+          <strong>Hướng dẫn nhanh nộp bài qua Google Drive cho học sinh:</strong>
+          <ol>
+            <li>Nhập đủ <strong>Họ và tên</strong>, <strong>Lớp</strong>, <strong>Số hiệu</strong> ở đầu trang và đánh dấu hoàn thiện các bài đã học.</li>
+            <li>Tích chọn ô xác nhận ở trên rồi bấm <strong>“Tải Phiếu hoàn thành (.png) &amp; Mở Google Drive nộp bài”</strong> (máy tự tải tệp ảnh phiếu điểm đặt tên chuẩn theo lớp, số hiệu, họ tên và mở thư mục Drive của cô).</li>
+            <li>Tại thư mục Google Drive vừa mở, bấm <strong>+ Mới (New) → Tải tệp lên (File upload)</strong> hoặc kéo thả tệp ảnh <code>.png</code> vừa tải về để nộp cho giáo viên.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -2577,6 +2863,9 @@
       ]
     };
 
+    const STORAGE_KEY = `ai11_study_state_v2`;
+    const TEACHER_DRIVE_URL = `https://drive.google.com/drive/folders/1DZ8ejRjoFqBpe_pCHPTf6Mu0mJituJEo?usp=drive_link`;
+
     /* App State */
     let appState = {
       currentLesson: 1,
@@ -2587,7 +2876,11 @@
       streak: 0,
       bestStreak: 0,
       strandFilter: `all`,
-      l5Selections: { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false }
+      l5Selections: { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false },
+      student: { name: ``, className: ``, code: `` },
+      studentConfirmed: false,
+      lastSubmittedAt: ``,
+      submissionCount: 0
     };
 
     /* Session runtime state for interactive games (resets per replay or persists cleanly) */
@@ -2597,7 +2890,37 @@
       return LESSONS.find(function (l) { return l.id === id; }) || LESSONS[0];
     }
 
+    function getGameMaxScore(game) {
+      if (!game) return 100;
+      if (game.type === `classifier` && Array.isArray(game.items)) return game.items.length * 20;
+      if (game.type === `quiz` && Array.isArray(game.questions)) return game.questions.length * 25;
+      return 100;
+    }
+
+    function getLessonMaxScore(lesson) {
+      return lesson.games.reduce(function (sum, g) { return sum + getGameMaxScore(g); }, 0);
+    }
+
+    function getMaxScore() {
+      return LESSONS.reduce(function (sum, l) { return sum + getLessonMaxScore(l); }, 0);
+    }
+
+    function isLessonFullyDone(lesson) {
+      const theoryDone = appState.completedTheory.indexOf(lesson.id) !== -1;
+      const bothGamesDone = lesson.games.every(function (g) {
+        return typeof appState.gameScores[g.id] === `number`;
+      });
+      return theoryDone && bothGamesDone;
+    }
+
     async function saveState() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (e) {
+        // Ignore storage quota / private mode error
+      }
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
           await window.notebookAppApi.setAppState(appState);
@@ -2629,6 +2952,103 @@
       if (saved.l5Selections && typeof saved.l5Selections === `object`) {
         appState.l5Selections = Object.assign({}, appState.l5Selections, saved.l5Selections);
       }
+      if (saved.student && typeof saved.student === `object`) {
+        appState.student = {
+          name: typeof saved.student.name === `string` ? saved.student.name : ``,
+          className: typeof saved.student.className === `string` ? saved.student.className : ``,
+          code: typeof saved.student.code === `string` ? saved.student.code : ``
+        };
+      }
+      if (typeof saved.studentConfirmed === `boolean`) appState.studentConfirmed = saved.studentConfirmed;
+      if (typeof saved.lastSubmittedAt === `string`) appState.lastSubmittedAt = saved.lastSubmittedAt;
+      if (typeof saved.submissionCount === `number`) appState.submissionCount = saved.submissionCount;
+    }
+
+    function syncStudentInputsFromState() {
+      const nameEl = document.getElementById(`student-name-input`);
+      const classEl = document.getElementById(`student-class-input`);
+      const codeEl = document.getElementById(`student-code-input`);
+      if (nameEl) nameEl.value = appState.student.name || ``;
+      if (classEl) classEl.value = appState.student.className || ``;
+      if (codeEl) codeEl.value = appState.student.code || ``;
+    }
+
+    function removeVietnameseTones(str) {
+      return String(str || ``)
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/đ/g, `d`)
+        .replace(/Đ/g, `D`)
+        .replace(/[^a-zA-Z0-9]+/g, `_`)
+        .replace(/^_+|_+$/g, ``);
+    }
+
+    function buildSubmissionFilename(ext) {
+      const cls = removeVietnameseTones(appState.student.className) || `Lop`;
+      const code = removeVietnameseTones(appState.student.code) || `SoHieu`;
+      const name = removeVietnameseTones(appState.student.name) || `HocSinh`;
+      return `${cls}_${code}_${name}_HoanThanh_AI11.${ext}`;
+    }
+
+    function computeVerificationCode() {
+      const stats = computeStats();
+      const raw = [
+        (appState.student.name || ``).trim().toLowerCase(),
+        (appState.student.className || ``).trim().toLowerCase(),
+        (appState.student.code || ``).trim().toLowerCase(),
+        appState.completedTheory.slice().sort(function (a, b) { return a - b; }).join(`,`),
+        stats.gamesDone,
+        stats.totalScore
+      ].join(`|`);
+      let hash = 5381;
+      for (let i = 0; i < raw.length; i += 1) {
+        hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
+      }
+      return `AI11-${hash.toString(36).toUpperCase().padStart(6, `0`).slice(0, 6)}`;
+    }
+
+    function updateStudentField(field, value) {
+      if (!appState.student) appState.student = { name: ``, className: ``, code: `` };
+      appState.student[field] = value;
+      const inputMap = {
+        name: `student-name-input`,
+        className: `student-class-input`,
+        code: `student-code-input`
+      };
+      const el = document.getElementById(inputMap[field]);
+      if (el && value.trim().length > 0) {
+        el.classList.remove(`input-error`);
+        el.removeAttribute(`aria-invalid`);
+      }
+      renderCompletionChecklist();
+      saveState();
+    }
+
+    function toggleStudentConfirmed(checked) {
+      appState.studentConfirmed = Boolean(checked);
+      renderCompletionChecklist();
+      saveState();
+    }
+
+    function scrollToSubmission() {
+      const el = document.getElementById(`submission-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToLessonGame(lessonId, gameIdx) {
+      appState.currentLesson = lessonId;
+      appState.currentTab = `games`;
+      appState.activeGameIndex[lessonId] = gameIdx;
+      renderLessonTabs();
+      renderActiveLesson();
+      renderOverviewMatrix();
+      updateStatsUI();
+      saveState();
+      const stage = document.querySelector(`.lesson-stage`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `start` });
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
     }
 
     function computeStats() {
@@ -2657,6 +3077,7 @@
       const elTheory = document.getElementById(`kpi-theory`);
       const elGames = document.getElementById(`kpi-games`);
       const elScore = document.getElementById(`kpi-score`);
+      const elMaxSub = document.getElementById(`kpi-max-sub`);
       const elStreak = document.getElementById(`kpi-streak`);
       const elBest = document.getElementById(`kpi-best-streak`);
       const elLessonPill = document.getElementById(`lesson-score-text`);
@@ -2664,9 +3085,11 @@
       if (elTheory) elTheory.textContent = `${stats.theoryDone} / 8`;
       if (elGames) elGames.textContent = `${stats.gamesDone} / 16`;
       if (elScore) elScore.textContent = `${stats.totalScore} đ`;
+      if (elMaxSub) elMaxSub.textContent = `Trên tổng ${getMaxScore()} điểm tối đa`;
       if (elStreak) elStreak.textContent = `${appState.streak}`;
       if (elBest) elBest.textContent = `${appState.bestStreak}`;
       if (elLessonPill) elLessonPill.textContent = `Điểm bài này: ${getLessonGameScore(appState.currentLesson)} đ`;
+      renderCompletionChecklist();
     }
 
     function renderLessonTabs() {
@@ -3585,6 +4008,393 @@
         .replace(/>/g, `&gt;`);
     }
 
+    function renderCompletionChecklist() {
+      const stats = computeStats();
+      const sName = (appState.student && appState.student.name || ``).trim();
+      const sClass = (appState.student && appState.student.className || ``).trim();
+      const sCode = (appState.student && appState.student.code || ``).trim();
+      const hasStudent = Boolean(sName && sClass && sCode);
+
+      const statusEl = document.getElementById(`student-info-status`);
+      if (statusEl) {
+        if (hasStudent) {
+          statusEl.innerHTML = `<strong style="color: var(--positive);">✓ Đã lưu hồ sơ học sinh:</strong> ${escapeHtml(sName)} · Lớp <strong>${escapeHtml(sClass)}</strong> · Số hiệu <strong>${escapeHtml(sCode)}</strong>`;
+        } else {
+          statusEl.textContent = `Vui lòng nhập đầy đủ Họ và tên, Lớp và Số hiệu để định danh phiếu nộp bài.`;
+        }
+      }
+
+      const fullDoneCount = LESSONS.filter(isLessonFullyDone).length;
+      const totalItemsDone = stats.theoryDone + stats.gamesDone;
+      const pct = Math.round((totalItemsDone / 24) * 100);
+      const progFill = document.getElementById(`overall-progress-fill`);
+      const progLabel = document.getElementById(`overall-progress-label`);
+      if (progFill) progFill.style.width = `${pct}%`;
+      if (progLabel) progLabel.textContent = `${totalItemsDone} / 24 mục (${fullDoneCount}/8 bài hoàn thiện)`;
+
+      const tbody = document.getElementById(`completion-checklist-body`);
+      if (tbody) {
+        tbody.innerHTML = LESSONS.map(function (l) {
+          const theoryDone = appState.completedTheory.indexOf(l.id) !== -1;
+          const g1 = l.games[0];
+          const g2 = l.games[1];
+          const g1Score = appState.gameScores[g1.id];
+          const g2Score = appState.gameScores[g2.id];
+          const g1Done = typeof g1Score === `number`;
+          const g2Done = typeof g2Score === `number`;
+          const fullyDone = theoryDone && g1Done && g2Done;
+          const started = theoryDone || g1Done || g2Done;
+          const statusHtml = fullyDone
+            ? `<span class="status-badge-done">✓ Đã hoàn thiện</span>`
+            : (started ? `<span class="status-badge-progress">Đang thực hiện</span>` : `<span class="status-badge-todo">Chưa làm</span>`);
+
+          return `
+            <tr>
+              <td><button type="button" class="matrix-row-btn" onclick="selectLesson(${l.id}, true)">${l.code}: ${escapeHtml(l.shortTitle)}</button></td>
+              <td>
+                <button type="button" class="inline-check-btn ${theoryDone ? `is-checked` : ``}" onclick="toggleTheoryComplete(${l.id})">
+                  <span>${theoryDone ? `✓ Đã xong` : `☐ Đánh dấu xong`}</span>
+                </button>
+              </td>
+              <td>
+                <button type="button" class="inline-check-btn ${g1Done ? `is-checked` : ``}" onclick="jumpToLessonGame(${l.id}, 0)">
+                  <span>${g1Done ? `✓ ${g1Score}/${getGameMaxScore(g1)} đ` : `Làm TC 1 →`}</span>
+                </button>
+              </td>
+              <td>
+                <button type="button" class="inline-check-btn ${g2Done ? `is-checked` : ``}" onclick="jumpToLessonGame(${l.id}, 1)">
+                  <span>${g2Done ? `✓ ${g2Score}/${getGameMaxScore(g2)} đ` : `Làm TC 2 →`}</span>
+                </button>
+              </td>
+              <td>${statusHtml}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      const confirmBox = document.getElementById(`student-confirm-box`);
+      const confirmCb = document.getElementById(`student-confirm-checkbox`);
+      if (confirmCb) confirmCb.checked = Boolean(appState.studentConfirmed);
+      if (confirmBox) confirmBox.classList.toggle(`is-checked`, Boolean(appState.studentConfirmed));
+
+      const previewEl = document.getElementById(`submission-preview-meta`);
+      if (previewEl) {
+        const filename = buildSubmissionFilename(`png`);
+        const vCode = computeVerificationCode();
+        const maxScore = getMaxScore();
+        const lastNote = appState.lastSubmittedAt ? ` · Lần xuất gần nhất: <strong>${escapeHtml(appState.lastSubmittedAt)}</strong>` : ``;
+        previewEl.innerHTML = `
+          <div><strong>Tên tệp phiếu nộp:</strong> <code>${escapeHtml(filename)}</code></div>
+          <div><strong>Kết quả:</strong> ${fullDoneCount}/8 bài hoàn thiện · <strong>${stats.totalScore}/${maxScore} đ</strong> · Mã xác thực: <span class="code-badge">${vCode}</span>${lastNote}</div>
+        `;
+      }
+    }
+
+    function validateStudentBeforeSubmit() {
+      const msgEl = document.getElementById(`submission-status-msg`);
+      const fields = [
+        { key: `name`, id: `student-name-input`, label: `Họ và tên` },
+        { key: `className`, id: `student-class-input`, label: `Lớp` },
+        { key: `code`, id: `student-code-input`, label: `Số hiệu` }
+      ];
+      let firstInvalidEl = null;
+      const missingLabels = [];
+      fields.forEach(function (f) {
+        const el = document.getElementById(f.id);
+        const val = (appState.student && appState.student[f.key] || ``).trim();
+        if (!val) {
+          missingLabels.push(f.label);
+          if (el) {
+            el.classList.add(`input-error`);
+            el.setAttribute(`aria-invalid`, `true`);
+            if (!firstInvalidEl) firstInvalidEl = el;
+          }
+        } else if (el) {
+          el.classList.remove(`input-error`);
+          el.removeAttribute(`aria-invalid`);
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        if (msgEl) {
+          msgEl.className = `submission-feedback is-error`;
+          msgEl.textContent = `Vui lòng nhập đầy đủ: ${missingLabels.join(`, `)} trước khi xuất phiếu nộp bài.`;
+        }
+        if (firstInvalidEl) {
+          firstInvalidEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+          firstInvalidEl.focus();
+        }
+        return false;
+      }
+
+      if (!appState.studentConfirmed) {
+        if (msgEl) {
+          msgEl.className = `submission-feedback is-error`;
+          msgEl.textContent = `Vui lòng tích chọn ô xác nhận thông tin và kết quả tự ôn tập trước khi nộp bài.`;
+        }
+        const cb = document.getElementById(`student-confirm-checkbox`);
+        if (cb) cb.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function triggerBrowserDownload(dataUrlOrText, filename, mimeType, isDataUrl) {
+      if (!isDataUrl && window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: dataUrlOrText,
+          contentType: mimeType || `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      let href = dataUrlOrText;
+      let shouldRevoke = false;
+      if (!isDataUrl) {
+        const blob = new Blob([dataUrlOrText], { type: (mimeType || `text/plain`) + `;charset=utf-8` });
+        href = URL.createObjectURL(blob);
+        shouldRevoke = true;
+      }
+      const a = document.createElement(`a`);
+      a.href = href;
+      a.download = filename;
+      a.style.display = `none`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (shouldRevoke) {
+        setTimeout(function () { URL.revokeObjectURL(href); }, 1000);
+      }
+    }
+
+    function generateCompletionCardPngDataUrl(timestampStr, vCode) {
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 1200;
+      canvas.height = 930;
+      const ctx = canvas.getContext(`2d`);
+      const stats = computeStats();
+      const maxScore = getMaxScore();
+      const fullDoneCount = LESSONS.filter(isLessonFullyDone).length;
+
+      // Background
+      ctx.fillStyle = `#e9f3fe`;
+      ctx.fillRect(0, 0, 1200, 930);
+
+      // Outer Bauhaus frame
+      ctx.fillStyle = `#ffffff`;
+      ctx.strokeStyle = `#0a2540`;
+      ctx.lineWidth = 4;
+      ctx.fillRect(28, 28, 1144, 874);
+      ctx.strokeRect(28, 28, 1144, 874);
+
+      // Header band
+      ctx.fillStyle = `#0d47a1`;
+      ctx.fillRect(28, 28, 1144, 116);
+      ctx.strokeRect(28, 28, 1144, 116);
+
+      ctx.fillStyle = `#ffd60a`;
+      ctx.font = `700 18px 'JetBrains Mono', monospace`;
+      ctx.fillText(`CHƯƠNG TRÌNH TRÍ TUỆ NHÂN TẠO LỚP 11 · KHUNG 12 TIẾT`, 60, 68);
+
+      ctx.fillStyle = `#ffffff`;
+      ctx.font = `700 32px 'Space Grotesk', 'Inter', 'Segoe UI', Arial, sans-serif`;
+      ctx.fillText(`PHIẾU XÁC NHẬN HOÀN THÀNH ÔN TẬP AI 11`, 60, 114);
+
+      // Verification badge
+      ctx.fillStyle = `#ffd60a`;
+      ctx.fillRect(920, 52, 224, 62);
+      ctx.strokeStyle = `#0a2540`;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(920, 52, 224, 62);
+      ctx.fillStyle = `#0a2540`;
+      ctx.font = `700 14px 'JetBrains Mono', monospace`;
+      ctx.fillText(`MÃ XÁC THỰC`, 942, 76);
+      ctx.font = `700 22px 'JetBrains Mono', monospace`;
+      ctx.fillText(vCode, 942, 104);
+
+      // Student info box
+      ctx.fillStyle = `#d8e9fc`;
+      ctx.fillRect(56, 168, 1088, 92);
+      ctx.strokeStyle = `#0a2540`;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(56, 168, 1088, 92);
+
+      const sName = (appState.student.name || ``).trim();
+      const sClass = (appState.student.className || ``).trim();
+      const sCode = (appState.student.code || ``).trim();
+
+      ctx.fillStyle = `#0a2540`;
+      ctx.font = `700 22px 'Inter', 'Segoe UI', Arial, sans-serif`;
+      ctx.fillText(`Học sinh: ${sName.slice(0, 40)}`, 80, 206);
+      ctx.fillText(`Lớp: ${sClass.slice(0, 18)}     |     Số hiệu: ${sCode.slice(0, 18)}`, 680, 206);
+      ctx.fillStyle = `#2c4a6e`;
+      ctx.font = `600 17px 'Inter', 'Segoe UI', Arial, sans-serif`;
+      ctx.fillText(`Thời gian xuất phiếu: ${timestampStr}     |     Xác nhận tự ôn tập: ĐÃ XÁC NHẬN`, 80, 240);
+
+      // 4 KPI Cards
+      const kpis = [
+        { label: `LÍ THUYẾT ĐÃ ÔN`, val: `${stats.theoryDone} / 8 bài` },
+        { label: `TRÒ CHƠI HOÀN THÀNH`, val: `${stats.gamesDone} / 16` },
+        { label: `TỔNG ĐIỂM TÍCH LŨY`, val: `${stats.totalScore} / ${maxScore} đ` },
+        { label: `BÀI HOÀN THIỆN ĐỦ`, val: `${fullDoneCount} / 8 bài` }
+      ];
+      kpis.forEach(function (k, idx) {
+        const x = 56 + idx * 278;
+        ctx.fillStyle = idx === 3 ? `#ffd60a` : `#ffffff`;
+        ctx.fillRect(x, 282, 254, 92);
+        ctx.strokeStyle = `#0a2540`;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(x, 282, 254, 92);
+        ctx.fillStyle = `#2c4a6e`;
+        ctx.font = `700 14px 'JetBrains Mono', monospace`;
+        ctx.fillText(k.label, x + 18, 312);
+        ctx.fillStyle = `#0d47a1`;
+        ctx.font = `700 28px 'Space Grotesk', 'Inter', 'Segoe UI', Arial, sans-serif`;
+        ctx.fillText(k.val, x + 18, 352);
+      });
+
+      // Table Header
+      const startY = 398;
+      const rowH = 48;
+      ctx.fillStyle = `#0d47a1`;
+      ctx.fillRect(56, startY, 1088, 44);
+      ctx.strokeRect(56, startY, 1088, 44);
+      ctx.fillStyle = `#ffffff`;
+      ctx.font = `700 17px 'Inter', 'Segoe UI', Arial, sans-serif`;
+      ctx.fillText(`Bài học`, 74, startY + 28);
+      ctx.fillText(`Lí thuyết`, 420, startY + 28);
+      ctx.fillText(`Trò chơi 1`, 595, startY + 28);
+      ctx.fillText(`Trò chơi 2`, 775, startY + 28);
+      ctx.fillText(`Hoàn thiện`, 955, startY + 28);
+
+      // 8 Lesson Rows
+      LESSONS.forEach(function (l, i) {
+        const y = startY + 44 + i * rowH;
+        ctx.fillStyle = i % 2 === 0 ? `#ffffff` : `#f1f7fe`;
+        ctx.fillRect(56, y, 1088, rowH);
+        ctx.strokeStyle = `#9ec3ea`;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(56, y, 1088, rowH);
+
+        const lt = appState.completedTheory.indexOf(l.id) !== -1;
+        const g1 = l.games[0];
+        const g2 = l.games[1];
+        const s1 = appState.gameScores[g1.id];
+        const s2 = appState.gameScores[g2.id];
+        const done = isLessonFullyDone(l);
+
+        ctx.fillStyle = `#0a2540`;
+        ctx.font = `700 17px 'Inter', 'Segoe UI', Arial, sans-serif`;
+        ctx.fillText(`${l.code}: ${l.shortTitle}`, 74, y + 30);
+
+        ctx.fillStyle = lt ? `#0f766e` : `#64748b`;
+        ctx.font = `600 17px 'Inter', 'Segoe UI', Arial, sans-serif`;
+        ctx.fillText(lt ? `✓ Đã ôn` : `– Chưa`, 420, y + 30);
+
+        ctx.fillStyle = typeof s1 === `number` ? `#0d47a1` : `#64748b`;
+        ctx.fillText(typeof s1 === `number` ? `${s1}/${getGameMaxScore(g1)} đ` : `Chưa làm`, 595, y + 30);
+
+        ctx.fillStyle = typeof s2 === `number` ? `#0d47a1` : `#64748b`;
+        ctx.fillText(typeof s2 === `number` ? `${s2}/${getGameMaxScore(g2)} đ` : `Chưa làm`, 775, y + 30);
+
+        ctx.fillStyle = done ? `#0f766e` : `#b45309`;
+        ctx.font = `700 17px 'Inter', 'Segoe UI', Arial, sans-serif`;
+        ctx.fillText(done ? `✓ ĐẠT` : `Chưa đủ`, 955, y + 30);
+      });
+
+      // Outer border around table
+      ctx.strokeStyle = `#0a2540`;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(56, startY, 1088, 44 + 8 * rowH);
+
+      // Footer
+      ctx.fillStyle = `#2c4a6e`;
+      ctx.font = `600 16px 'Inter', 'Segoe UI', Arial, sans-serif`;
+      ctx.fillText(`Nguồn ôn tập: https://codungtinhoc.github.io/on-tap-ai-lop-11/  ·  Chuỗi đúng cao nhất: ${appState.bestStreak} câu`, 56, 868);
+
+      return canvas.toDataURL(`image/png`);
+    }
+
+    function submitToTeacherDrive() {
+      if (!validateStudentBeforeSubmit()) return;
+      const now = new Date();
+      const timestampStr = now.toLocaleString(`vi-VN`);
+      const vCode = computeVerificationCode();
+      const filename = buildSubmissionFilename(`png`);
+      const dataUrl = generateCompletionCardPngDataUrl(timestampStr, vCode);
+
+      triggerBrowserDownload(dataUrl, filename, `image/png`, true);
+      appState.lastSubmittedAt = timestampStr;
+      appState.submissionCount = (appState.submissionCount || 0) + 1;
+      saveState();
+      renderCompletionChecklist();
+
+      const msgEl = document.getElementById(`submission-status-msg`);
+      if (msgEl) {
+        msgEl.className = `submission-feedback is-ok`;
+        msgEl.innerHTML = `✓ Đã tải tệp <code>${escapeHtml(filename)}</code> (Mã xác thực: <strong>${vCode}</strong>) và mở thư mục Google Drive giáo viên. Hãy tải tệp ảnh vừa lưu lên thư mục Drive đó để hoàn tất nộp bài!`;
+      }
+      window.open(TEACHER_DRIVE_URL, `_blank`, `noopener,noreferrer`);
+    }
+
+    function buildStudyReportText() {
+      const stats = computeStats();
+      const maxScore = getMaxScore();
+      const fullDoneCount = LESSONS.filter(isLessonFullyDone).length;
+      const now = new Date().toLocaleString(`vi-VN`);
+      const vCode = computeVerificationCode();
+      const lines = [
+        `PHIẾU TỔNG KẾT ÔN TẬP TRÍ TUỆ NHÂN TẠO LỚP 11 (BÀI 1 - BÀI 8)`,
+        `=============================================================`,
+        `Họ và tên học sinh: ${(appState.student.name || `(Chưa nhập)`).trim()}`,
+        `Lớp: ${(appState.student.className || `(Chưa nhập)`).trim()} | Số hiệu: ${(appState.student.code || `(Chưa nhập)`).trim()}`,
+        `Thời gian xuất: ${now}`,
+        `Mã xác thực: ${vCode}`,
+        `-------------------------------------------------------------`,
+        `Số bài hoàn thiện đủ (Lí thuyết + 2 Trò chơi): ${fullDoneCount} / 8`,
+        `Số bài đã xác nhận lí thuyết: ${stats.theoryDone} / 8`,
+        `Số trò chơi đã hoàn thành: ${stats.gamesDone} / 16`,
+        `Tổng điểm tích lũy: ${stats.totalScore} / ${maxScore}`,
+        `Chuỗi trả lời đúng cao nhất: ${appState.bestStreak}`,
+        ``,
+        `CHI TIẾT TỪNG BÀI HỌC:`
+      ];
+      LESSONS.forEach(function (l) {
+        const lt = appState.completedTheory.indexOf(l.id) !== -1 ? `Đã ôn` : `Chưa ôn`;
+        const g1 = l.games[0];
+        const g2 = l.games[1];
+        const s1 = typeof appState.gameScores[g1.id] === `number` ? `${appState.gameScores[g1.id]}/${getGameMaxScore(g1)}` : `Chưa`;
+        const s2 = typeof appState.gameScores[g2.id] === `number` ? `${appState.gameScores[g2.id]}/${getGameMaxScore(g2)}` : `Chưa`;
+        const status = isLessonFullyDone(l) ? `HOÀN THIỆN` : `Chưa đủ`;
+        lines.push(`- ${l.title}: Lí thuyết [${lt}] | TC1 [${s1}] | TC2 [${s2}] => ${status}`);
+      });
+      lines.push(``);
+      lines.push(`Thư mục Google Drive nộp bài giáo viên: ${TEACHER_DRIVE_URL}`);
+      return lines.join(`\n`);
+    }
+
+    async function copySubmissionSummary() {
+      const msgEl = document.getElementById(`submission-status-msg`);
+      const text = buildStudyReportText();
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(text);
+          if (msgEl) {
+            msgEl.className = `submission-feedback is-ok`;
+            msgEl.textContent = `✓ Đã sao chép tóm tắt kết quả ôn tập vào bộ nhớ tạm.`;
+          }
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      if (msgEl) {
+        msgEl.className = `submission-feedback`;
+        msgEl.textContent = `Trình duyệt không hỗ trợ sao chép tự động; hãy dùng nút Tải Báo cáo văn bản (.txt).`;
+      }
+    }
+
     function handleResetProgress(btn) {
       if (!btn) return;
       if (btn.dataset.armed !== `true`) {
@@ -3604,6 +4414,8 @@
       appState.streak = 0;
       appState.bestStreak = 0;
       appState.l5Selections = { role: `weak`, context: `weak`, constraint: `weak`, output: `weak`, tested: false };
+      appState.studentConfirmed = false;
+      appState.lastSubmittedAt = ``;
       Object.keys(runtimeGames).forEach(function (k) { delete runtimeGames[k]; });
 
       renderLessonTabs();
@@ -3612,43 +4424,41 @@
       updateStatsUI();
       saveState();
       const msg = document.getElementById(`hero-status-msg`);
-      if (msg) msg.textContent = `Đã đặt lại tiến độ ôn tập về trạng thái ban đầu.`;
+      if (msg) msg.textContent = `Đã đặt lại tiến độ ôn tập về trạng thái ban đầu (giữ nguyên thông tin học sinh).`;
+      const subMsg = document.getElementById(`submission-status-msg`);
+      if (subMsg) subMsg.textContent = ``;
       if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
     }
 
     function exportStudyReport() {
       const stats = computeStats();
-      const lines = [
-        `PHIẾU TỔNG KẾT ÔN TẬP TRÍ TUỆ NHÂN TẠO LỚP 11 (BÀI 1 - BÀI 8)`,
-        `=============================================================`,
-        `Số bài đã xác nhận lí thuyết: ${stats.theoryDone} / 8`,
-        `Số trò chơi đã hoàn thành: ${stats.gamesDone} / 16`,
-        `Tổng điểm tích lũy: ${stats.totalScore}`,
-        `Chuỗi trả lời đúng cao nhất: ${appState.bestStreak}`,
-        ``,
-        `CHI TIẾT TỪNG BÀI HỌC:`
-      ];
-      LESSONS.forEach(function (l) {
-        const lt = appState.completedTheory.indexOf(l.id) !== -1 ? `Đã ôn` : `Chưa ôn`;
-        const pts = getLessonGameScore(l.id);
-        lines.push(`- ${l.title}: Lí thuyết [${lt}] | Điểm trò chơi [${pts} đ]`);
-      });
-      const content = lines.join(`\n`);
+      const content = buildStudyReportText();
+      const filename = buildSubmissionFilename(`txt`);
+      triggerBrowserDownload(content, filename, `text/plain`, false);
       const msg = document.getElementById(`hero-status-msg`);
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: `phieu-on-tap-ai-lop-11.txt`
-        });
-        if (msg) msg.textContent = `Đã xuất tệp tổng kết phieu-on-tap-ai-lop-11.txt.`;
-      } else {
-        if (msg) msg.textContent = `Tổng kết hiện tại: ${stats.theoryDone}/8 bài lí thuyết, ${stats.totalScore} điểm.`;
+      if (msg) msg.textContent = `Đã xuất tệp tổng kết ${filename} (${stats.theoryDone}/8 bài lí thuyết, ${stats.totalScore} điểm).`;
+      const subMsg = document.getElementById(`submission-status-msg`);
+      if (subMsg) {
+        subMsg.className = `submission-feedback is-ok`;
+        subMsg.innerHTML = `✓ Đã tải tệp báo cáo <code>${escapeHtml(filename)}</code>. Bạn có thể tải tệp này lên Google Drive giáo viên.`;
       }
     }
 
     async function initApp() {
+      try {
+        if (window.localStorage) {
+          const localRaw = window.localStorage.getItem(STORAGE_KEY);
+          if (localRaw) {
+            const parsed = JSON.parse(localRaw);
+            if (parsed && typeof parsed === `object`) {
+              restoreState(parsed);
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore invalid localStorage payload
+      }
+
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           const saved = await window.notebookAppApi.getAppState();
@@ -3660,6 +4470,7 @@
         // Ignore if running outside host
       }
 
+      syncStudentInputsFromState();
       setStrandFilter(appState.strandFilter || `all`);
       renderLessonTabs();
       renderActiveLesson();
